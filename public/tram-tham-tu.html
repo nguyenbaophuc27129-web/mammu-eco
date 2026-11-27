@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trạm Thám Tử Mầm Xanh — MẦM MÙ Eco Blind Egg</title>
+<meta name="description" content="Web-App giải mã cây trồng của Mầm Mù: phá án bằng 3 giác quan, nhận thẻ bài nhân vật và thông điệp chữa lành.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F1;
+  --ink:#21402E;
+  --ink-soft:#516A58;
+  --green:#3E9B6C;
+  --green-deep:#1F6B4A;
+  --green-dark:#153F2C;
+  --mint:#C9EDD8;
+  --mint-soft:#E4F6EB;
+  --peach:#FFE1CB;
+  --lav:#E5DAF8;
+  --pink:#FFD3DD;
+  --sun:#FFEFB0;
+  --sky:#CDE9F7;
+  --gold:#E8B84B;
+  --radius:22px;
+  --shadow:0 18px 45px -18px rgba(21,63,44,.28);
+  --shadow-sm:0 8px 24px -12px rgba(21,63,44,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:linear-gradient(160deg,var(--mint-soft),var(--cream) 45%,var(--peach));
+  color:var(--ink);
+  font-family:'Be Vietnam Pro',sans-serif;
+  line-height:1.7;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+}
+h1,h2,h3,h4{font-family:'Baloo 2',cursive;font-weight:700;line-height:1.2;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input,textarea,select{font-family:inherit;font-size:.95rem;color:var(--ink);}
+.app-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.app-bg .b{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;}
+.app-bg .b1{width:340px;height:340px;background:var(--mint);top:-90px;left:-90px;}
+.app-bg .b2{width:300px;height:300px;background:var(--pink);bottom:-80px;right:-80px;}
+.app-bg .b3{width:220px;height:220px;background:var(--sun);top:40%;right:-60px;opacity:.4;}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(33,64,46,.08);}
+.topbar-inner{max-width:560px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;}
+.back-btn{width:40px;height:40px;border-radius:13px;background:#fff;box-shadow:var(--shadow-sm);display:none;align-items:center;justify-content:center;flex:none;transition:.2s;}
+.back-btn.show{display:flex;}
+.back-btn:hover{transform:translateX(-2px);}
+.tb-brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:1.08rem;}
+.tb-brand svg{width:30px;height:30px;}
+.tb-brand small{display:block;font-family:'Be Vietnam Pro';font-weight:600;font-size:.58rem;letter-spacing:2px;color:var(--green);text-transform:uppercase;line-height:1;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.tb-link{font-size:.82rem;font-weight:700;color:var(--green-deep);background:var(--mint-soft);padding:8px 14px;border-radius:99px;transition:.2s;}
+.tb-link:hover{background:var(--mint);}
+
+/* main app column */
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:26px 20px 60px;position:relative;z-index:1;}
+.screen{display:none;animation:pop .45s ease;}
+.screen.active{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+
+/* home */
+.hero-app{text-align:center;padding:26px 0 10px;}
+.hero-app .egg{width:130px;margin:0 auto 6px;animation:bob 4.5s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-12px) rotate(2deg);}}
+.hero-app h1{font-size:1.9rem;font-weight:800;}
+.hero-app h1 em{font-style:normal;color:var(--green);}
+.hero-app p{color:var(--ink-soft);font-size:.95rem;max-width:420px;margin:8px auto 0;}
+.entry-cards{display:flex;flex-direction:column;gap:16px;margin-top:30px;}
+.entry{position:relative;display:flex;gap:16px;align-items:center;text-align:left;background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);transition:.25s;border:2px solid transparent;overflow:hidden;}
+.entry:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--mint);}
+.entry .eico{flex:none;width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;}
+.entry .eico svg{width:28px;height:28px;}
+.entry.hatch .eico{background:var(--sky);}
+.entry.detect .eico{background:var(--mint);}
+.entry.support .eico{background:var(--peach);}
+.entry h3{font-size:1.12rem;}
+.entry p{font-size:.84rem;color:var(--ink-soft);}
+.entry .go{margin-left:auto;color:var(--green);flex:none;}
+.entry .tagchip{position:absolute;top:14px;right:14px;font-size:.62rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:var(--mint-soft);color:var(--green-deep);padding:4px 10px;border-radius:99px;}
+.demo-note{margin-top:22px;background:rgba(255,255,255,.7);border:1.5px dashed var(--green);border-radius:16px;padding:14px 18px;font-size:.82rem;color:var(--ink-soft);text-align:center;}
+.demo-note b{color:var(--green-deep);}
+
+/* generic panel */
+.panel{background:#fff;border-radius:26px;padding:28px 24px;box-shadow:var(--shadow);}
+.panel h2{font-size:1.45rem;margin-bottom:6px;}
+.panel .sub{font-size:.9rem;color:var(--ink-soft);margin-bottom:20px;}
+.step-row{display:flex;gap:15px;padding:15px 0;border-bottom:1.5px dashed rgba(33,64,46,.1);}
+.step-row:last-of-type{border-bottom:none;}
+.step-row .snum{flex:none;width:38px;height:38px;border-radius:13px;background:var(--mint-soft);color:var(--green-deep);font-family:'Baloo 2';font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center;}
+.step-row b{display:block;font-size:.98rem;}
+.step-row p{font-size:.85rem;color:var(--ink-soft);}
+.water-btn{width:100%;margin-top:20px;background:var(--green);color:#fff;font-weight:800;font-size:1rem;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:.25s;box-shadow:0 12px 26px -12px rgba(62,155,108,.7);}
+.water-btn:hover{background:var(--green-deep);transform:translateY(-2px);}
+.water-btn:disabled{background:#B7CBBE;box-shadow:none;cursor:default;transform:none;}
+.tips{display:none;margin-top:18px;background:var(--mint-soft);border-radius:18px;padding:18px 20px;animation:pop .4s;}
+.tips.show{display:block;}
+.tips b{color:var(--green-deep);font-size:.95rem;}
+.tips ul{margin:8px 0 0 18px;font-size:.86rem;color:var(--ink-soft);}
+.tips li{padding:2px 0;}
+.day-track{margin-top:16px;display:flex;gap:6px;}
+.day-track .d{flex:1;text-align:center;font-size:.66rem;font-weight:700;color:var(--ink-soft);}
+.day-track .d i{display:block;height:34px;border-radius:10px;background:rgba(33,64,46,.07);margin-bottom:5px;position:relative;}
+.day-track .d.passed i{background:var(--mint);}
+.day-track .d.today i{background:var(--green);}
+.day-track .d.today{color:var(--green-deep);font-weight:800;}
+.day-track .d i::after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0);}
+.day-track .d.today i::after{background:#fff;}
+
+/* quiz */
+.quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.quiz-head .sense{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green-deep);background:var(--mint-soft);padding:7px 14px;border-radius:99px;}
+.quiz-head .qn{font-family:'Baloo 2';font-weight:800;color:var(--ink-soft);font-size:.95rem;}
+.progress{height:8px;border-radius:99px;background:rgba(33,64,46,.08);overflow:hidden;margin-bottom:24px;}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .5s ease;}
+.quiz-title{font-size:1.3rem;margin-bottom:8px;}
+.quiz-hint{font-size:.85rem;color:var(--ink-soft);margin-bottom:22px;display:flex;gap:8px;align-items:flex-start;}
+.quiz-hint svg{flex:none;width:18px;height:18px;margin-top:3px;}
+.opts{display:flex;flex-direction:column;gap:13px;}
+.opt{background:var(--cream);border:2px solid rgba(33,64,46,.1);border-radius:18px;padding:16px 18px;text-align:left;font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:14px;transition:.22s;color:var(--ink);}
+.opt .key{flex:none;width:34px;height:34px;border-radius:11px;background:#fff;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;color:var(--green-deep);}
+.opt:hover{border-color:var(--green);background:var(--mint-soft);transform:translateX(5px);}
+.opt:hover .key{background:var(--green);color:#fff;}
+
+/* result */
+.result-wrap{text-align:center;}
+.unlock-banner{display:none;background:linear-gradient(120deg,var(--lav),var(--pink));border-radius:18px;padding:16px 20px;margin-bottom:20px;font-size:.85rem;font-weight:600;}
+.unlock-banner.show{display:block;animation:pop .5s;}
+.pcard{position:relative;border-radius:28px;padding:30px 26px;text-align:center;overflow:hidden;color:var(--ink);box-shadow:var(--shadow);border:4px solid #fff;outline:2px solid rgba(33,64,46,.08);}
+.pcard::before{content:"";position:absolute;inset:0;opacity:.55;background:
+  radial-gradient(circle at 15% 12%, rgba(255,255,255,.9) 0 28%, transparent 30%),
+  radial-gradient(circle at 88% 85%, rgba(255,255,255,.7) 0 24%, transparent 26%);}
+.pcard .inner{position:relative;z-index:2;}
+.pc-rarity{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:99px;background:rgba(255,255,255,.75);margin-bottom:18px;}
+.pc-rarity::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;}
+.pc-avatar{width:120px;height:120px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.8);box-shadow:inset 0 -8px 18px rgba(0,0,0,.06),0 14px 30px -12px rgba(21,63,44,.35);animation:bob 4s ease-in-out infinite;}
+.pc-avatar svg{width:66px;height:66px;}
+.pc-name{font-family:'Baloo 2';font-weight:800;font-size:2rem;line-height:1.1;}
+.pc-species{font-weight:600;color:var(--ink-soft);font-size:.95rem;margin:2px 0 16px;}
+.pc-msg{background:rgba(255,255,255,.72);border-radius:16px;padding:16px 18px;font-size:.92rem;font-style:italic;color:var(--ink);}
+.pc-facts{margin-top:16px;text-align:left;display:flex;flex-direction:column;gap:10px;}
+.pc-fact{display:flex;gap:10px;font-size:.84rem;color:var(--ink-soft);background:rgba(255,255,255,.55);border-radius:12px;padding:10px 13px;}
+.pc-fact svg{flex:none;width:17px;height:17px;margin-top:3px;color:var(--green-deep);}
+.pc-rate{margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:700;color:var(--ink-soft);}
+.pc-rate .bar{flex:1;height:8px;margin-left:12px;border-radius:99px;background:rgba(33,64,46,.1);overflow:hidden;}
+.pc-rate .bar i{display:block;height:100%;border-radius:99px;background:var(--green);}
+.pc-secret{font-size:.8rem;font-weight:700;color:#8a6a12;background:rgba(255,255,255,.7);border-radius:12px;padding:10px 14px;margin-top:14px;}
+.actions{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+.act-row{display:flex;gap:12px;}
+.btn2{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:.92rem;padding:15px 18px;border-radius:18px;transition:.25s;}
+.btn2 svg{width:18px;height:18px;flex:none;}
+.btn2-primary{background:var(--green);color:#fff;box-shadow:0 12px 26px -12px rgba(62,155,108,.7);}
+.btn2-primary:hover{background:var(--green-deep);}
+.btn2-ghost{background:#fff;color:var(--green-deep);border:2px solid var(--mint);}
+.btn2-ghost:hover{background:var(--mint-soft);}
+.btn2-gold{background:linear-gradient(120deg,#F3CE6B,var(--gold));color:#4a3608;box-shadow:0 12px 26px -12px rgba(232,184,75,.7);}
+.again{font-size:.85rem;font-weight:700;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;margin-top:16px;display:inline-block;}
+.again:hover{color:var(--green-deep);}
+
+/* canvas confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:300;display:none;}
+
+/* warranty */
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.5px;margin-bottom:7px;color:var(--green-deep);}
+.field input,.field textarea,.field select{width:100%;border:2px solid rgba(33,64,46,.12);border-radius:14px;padding:13px 15px;background:var(--cream);transition:.2s;outline:none;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);background:#fff;}
+.field textarea{min-height:90px;resize:vertical;}
+.photo-drop{border:2px dashed rgba(62,155,108,.5);border-radius:16px;background:var(--mint-soft);padding:22px;text-align:center;font-size:.85rem;color:var(--ink-soft);cursor:pointer;transition:.2s;}
+.photo-drop:hover{background:var(--mint);}
+.photo-drop input{display:none;}
+.photo-preview{display:none;margin-top:10px;border-radius:14px;max-height:160px;object-fit:cover;width:100%;}
+.photo-preview.show{display:block;}
+.ok-box{display:none;text-align:center;padding:30px 10px;animation:pop .5s;}
+.ok-box.show{display:block;}
+.ok-box .ok-ico{width:86px;height:86px;margin:0 auto 18px;border-radius:50%;background:var(--mint-soft);display:flex;align-items:center;justify-content:center;animation:bob 3s ease-in-out infinite;}
+.ok-box .ok-ico svg{width:42px;height:42px;}
+.policy{margin-top:22px;background:var(--sun);border-radius:16px;padding:15px 18px;font-size:.82rem;color:#6b5416;}
+
+/* wall */
+.wall-form{display:flex;flex-direction:column;gap:12px;margin-bottom:26px;}
+.wall-posts{display:flex;flex-direction:column;gap:14px;}
+.post{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;gap:14px;animation:pop .4s;}
+.post .avatar{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;color:#fff;font-size:1rem;}
+.post .p-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.post b{font-size:.95rem;}
+.post .when{font-size:.72rem;color:var(--ink-soft);}
+.post .ptag{font-size:.64rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:99px;}
+.post p{font-size:.88rem;color:var(--ink-soft);margin-top:4px;}
+.wall-cta{margin-top:24px;text-align:center;}
+
+/* footer note */
+.foot-app{max-width:560px;margin:0 auto;padding:0 20px 34px;text-align:center;font-size:.78rem;color:var(--ink-soft);position:relative;z-index:1;}
+.foot-app a{font-weight:700;color:var(--green-deep);}
+
+/* desktop deco */
+@media(min-width:900px){
+  body{align-items:center;}
+  .desktop-frame{display:flex;align-items:center;gap:60px;max-width:1060px;margin:0 auto;padding:30px 40px;flex:1;width:100%;}
+  .desktop-side{flex:1;}
+  .desktop-side h1{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;line-height:1.15;}
+  .desktop-side h1 em{font-style:normal;color:var(--green);}
+  .desktop-side p{color:var(--ink-soft);margin:16px 0 26px;max-width:420px;}
+  .desktop-side .stat-row{display:flex;gap:30px;}
+  .desktop-side .stat b{font-family:'Baloo 2';font-size:1.6rem;font-weight:800;color:var(--green-deep);display:block;}
+  .desktop-side .stat span{font-size:.8rem;color:var(--ink-soft);}
+  .app-col{width:560px;flex:none;background:rgba(255,255,255,.55);border-radius:40px;box-shadow:var(--shadow);padding:8px 0 20px;backdrop-filter:blur(6px);}
+  .topbar,.main-slot{max-width:none;}
+}
+@media(max-width:899px){
+  .desktop-side{display:none;}
+  .desktop-frame{display:block;padding:0;}
+  .app-col{display:block;}
+}
+</style>
+</head>
+<body>
+<div class="app-bg"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div>
+<canvas id="confetti"></canvas>
+
+<div class="desktop-frame">
+  <!-- desktop intro -->
+  <div class="desktop-side">
+    <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--mint);color:var(--green-deep);font-weight:800;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;border-radius:99px;">Web-App · Quét QR trên nắp trứng</span>
+    <h1 style="margin-top:20px;">Trạm Thám Tử<br><em>Mầm Xanh</em></h1>
+    <p>Đây là nơi cuộc chơi thật sự bắt đầu: phá án danh tính cây bằng 3 giác quan, nhận thẻ bài nhân vật và thông điệp chữa lành của riêng bạn.</p>
+    <div class="stat-row">
+      <div class="stat"><b>3</b><span>giác quan phá án</span></div>
+      <div class="stat"><b>6</b><span>Đại sứ Mầm Xanh</span></div>
+      <div class="stat"><b>5%</b><span>cơ hội săn Secret</span></div>
+    </div>
+    <p style="margin-top:26px;font-size:.85rem;">Xem thêm: <a href="index.html" style="font-weight:700;color:var(--green-deep);">Trang chủ Mầm Mù</a> · <a href="san-pham.html" style="font-weight:700;color:var(--green-deep);">Bộ sưu tập</a></p>
+  </div>
+
+  <!-- app column -->
+  <div class="app-col">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <button class="back-btn" id="backBtn" aria-label="Quay lại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#21402E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6l-6-6 6-6"/></svg>
+        </button>
+        <a class="tb-brand" href="tram-tham-tu.html">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#C89B6A"/>
+            <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+            <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+            <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+          </svg>
+          <span>Trạm Thám Tử<small>Mầm Xanh</small></span>
+        </a>
+        <div class="tb-right">
+          <a class="tb-link" href="tai-khoan.html" data-mm-account>Đăng nhập</a>
+          <a class="tb-link" href="index.html">Trang chủ</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-slot">
+    <main>
+
+      <!-- ============ HOME ============ -->
+      <div class="screen active" id="sc-home">
+        <div class="hero-app">
+          <svg class="egg" viewBox="0 0 340 400" fill="none">
+            <ellipse cx="170" cy="378" rx="110" ry="15" fill="rgba(21,63,44,.12)"/>
+            <path d="M52 196c0 106 50 172 118 172s118-66 118-172l-30-14H82l-30 14z" fill="#C89B6A"/>
+            <path d="M66 196c0 96 44 158 104 158s104-62 104-158H66z" fill="#8A5A34"/>
+            <ellipse cx="170" cy="252" rx="34" ry="46" fill="#DFF3E4" stroke="#7FCB9E" stroke-width="3"/>
+            <circle cx="160" cy="244" r="6" fill="#3E9B6C"/><circle cx="180" cy="252" r="6" fill="#2C7A56"/><circle cx="166" cy="266" r="6" fill="#57B183"/>
+            <path d="M52 196l28-14 24 12 26-13 28 13 26-12 26 13 26-13 28 13" fill="none" stroke="#8F6B41" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M52 196l30-15v-22c0-14 8-22 22-22h132c14 0 22 8 22 22v22l30 15-28 13-26-13-26 12-28-13-26 13-26-12-24 13-28-14z" fill="#DDB88C"/>
+            <rect x="167" y="96" width="6" height="66" rx="3" fill="#1F6B4A"/>
+            <path d="M170 100c-2-22 10-38 34-42 2 24-10 40-32 44z" fill="#3E9B6C"/>
+            <path d="M170 108c2-20-10-34-32-38-2 22 10 36 30 40z" fill="#57B183"/>
+          </svg>
+          <h1>Đánh thức <em>mầm xanh</em> của bạn</h1>
+          <p>Bên trong quả trứng Mầm Mù là hạt giống của một trong 6 Đại sứ. Hành trình giải mã bắt đầu ngay tại đây.</p>
+        </div>
+        <div class="entry-cards">
+          <a class="entry hatch" href="#" data-go="hatch">
+            <div class="eico"><svg viewBox="0 0 24 24" fill="none" stroke="#4A90BF" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4.5 6 7.5 6 11.5a6 6 0 11-12 0C6 10.5 9 7.5 12 3z"/></svg></div>
+            <div>
+              <h3>Đánh thức trứng mầm</h3>
+              <p>4 bước khởi động cho Ngày 1 &amp; mẹo chăm sóc 5 ngày đầu.</p>
+            </div>
+            <span class="tagchip">Ngày 1 – 6</span>
+            <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="entry detect" href="#" data-go="quiz">
+            <div class="eico"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div>
+            <div>
+              <h3>Trò chơi phá án giác quan</h3>
+              <p>Chạm — ngửi — nhìn để giải mã đại sứ và nhận thẻ bài.</p>
+            </div>
+            <span class="tagchip">Từ ngày 7</span>
+            <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="entry support" href="#" data-go="warranty">
+            <div class="eico"><svg viewBox="0 0 24 24" fill="none" stroke="#C4702E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div>
+              <h3>Bảo hành mầm xanh</h3>
+              <p>10 ngày chưa nảy mầm? Gửi ảnh, nhận viên nang mới miễn phí.</p>
+            </div>
+            <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+          <a class="entry support" href="#" data-go="wall" style="background:linear-gradient(130deg,#fff,var(--mint-soft));">
+            <div class="eico"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6BC7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></div>
+            <div>
+              <h3>Khu vườn chung</h3>
+              <p>Đăng ảnh cây và lời ước nguyện mùa thi cùng cả trường.</p>
+            </div>
+            <svg class="go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="demo-note"><b>Mẹo nhỏ:</b> phá án thật cần 7 ngày ươm mầm — nhưng bạn có thể bấm "Trò chơi phá án giác quan" để trải nghiệm thử toàn bộ hành trình ngay bây giờ.</div>
+      </div>
+
+      <!-- ============ HATCH (day 1-6) ============ -->
+      <div class="screen" id="sc-hatch">
+        <div class="panel">
+          <h2>Đánh thức trứng mầm</h2>
+          <p class="sub">4 bước khởi động sự sống — làm đúng thứ tự nhé!</p>
+          <div class="step-row">
+            <div class="snum">1</div>
+            <div><b>Hô biến đất nở</b>
+            <p>Giữ tay khô ráo, lấy viên nang hạt giống ra để riêng. Đổ từ từ 30ml nước (3–4 nắp chai) vào bánh xơ dừa trong đáy trứng. Đợi 3 phút — bánh xơ dừa nở phồng gấp 4 lần!</p></div>
+          </div>
+          <div class="step-row">
+            <div class="snum">2</div>
+            <div><b>Gieo viên nang bí mật</b>
+            <p>Tạo hốc nhỏ sâu 0,5cm giữa mặt đất, đặt nguyên viên nang vào, phủ lớp đất mỏng và tưới ẩm thêm chút nước. Vỏ nang thực vật sẽ tự tan, giải phóng hạt giống.</p></div>
+          </div>
+          <div class="step-row">
+            <div class="snum">3</div>
+            <div><b>Ấp trứng mỗi ngày</b>
+            <p>Đặt ở nơi thoáng mát có ánh sáng tự nhiên (bàn học cạnh cửa sổ, tránh nắng trưa gắt). Đừng tưới sũng nước kẻo hạt bị ngạt thở nha!</p></div>
+          </div>
+          <div class="step-row">
+            <div class="snum">4</div>
+            <div><b>Phá án &amp; chuyển nhà</b>
+            <p>Ngày 7: lá thật đầu tiên nhú ra — quay lại đây để phá án. Ngày 14: chôn nguyên vỏ trứng xuống chậu lớn, vỏ trứng tự hóa thành phân bón.</p></div>
+          </div>
+          <button class="water-btn" id="waterBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3c3 4.5 6 7.5 6 11.5a6 6 0 11-12 0C6 10.5 9 7.5 12 3z"/></svg>
+            Tôi vừa tưới giọt nước đầu tiên!
+          </button>
+          <div class="tips" id="careTips">
+            <b>Mẹo chăm sóc 5 ngày đầu</b>
+            <ul>
+              <li>Tưới phun sương 1–2 lần/ngày (sáng &amp; chiều) — mặt đất luôn ẩm như chiếc khăn vắt ráo.</li>
+              <li>Nhiệt độ lý tưởng 22–30°C, tránh máy lạnh thổi trực tiếp.</li>
+              <li>Chưa di chuyển trứng nhiều — rễ non rất mong manh.</li>
+              <li>Ngày 3–4: mầm bắt đầu đội đất lên, đừng помощи nó nhú ra nhé!</li>
+              <li>Ngày 7: có lá thật? Quay lại và chơi "Phá án giác quan"!</li>
+            </ul>
+          </div>
+          <div class="day-track" id="dayTrack"></div>
+        </div>
+      </div>
+
+      <!-- ============ QUIZ ============ -->
+      <div class="screen" id="sc-quiz">
+        <div class="panel">
+          <div class="quiz-head">
+            <span class="sense" id="senseChip">Xúc giác</span>
+            <span class="qn" id="qNum">Câu 1/3</span>
+          </div>
+          <div class="progress"><i id="progBar" style="width:33%"></i></div>
+          <h2 class="quiz-title" id="qTitle"></h2>
+          <p class="quiz-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#3E9B6C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <span id="qHint"></span>
+          </p>
+          <div class="opts" id="opts"></div>
+        </div>
+      </div>
+
+      <!-- ============ RESULT ============ -->
+      <div class="screen" id="sc-result">
+        <div class="result-wrap">
+          <div class="unlock-banner" id="unlockBanner"></div>
+          <div class="pcard" id="pCard">
+            <div class="inner">
+              <span class="pc-rarity" id="pcRarity"></span>
+              <div class="pc-avatar" id="pcAvatar"></div>
+              <div class="pc-name" id="pcName"></div>
+              <div class="pc-species" id="pcSpecies"></div>
+              <p class="pc-msg" id="pcMsg"></p>
+              <div class="pc-facts">
+                <div class="pc-fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span id="pcSign"></span></div>
+                <div class="pc-fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.5-8-6.5-8-11a8 8 0 0116 0c0 4.5-3.5 8.5-8 11z"/></svg><span id="pcTip"></span></div>
+              </div>
+              <div class="pc-rate"><span id="pcRateLabel"></span><div class="bar"><i id="pcRateBar"></i></div></div>
+              <div class="pc-secret" id="pcSecret" style="display:none;"></div>
+            </div>
+          </div>
+          <div class="actions">
+            <div class="act-row">
+              <button class="btn2 btn2-primary" id="shareBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="17" cy="18" r="2.6"/><path d="M8.4 10.8l6.2-3.4M8.4 13.2l6.2 3.4"/></svg>
+                Chia sẻ
+              </button>
+              <button class="btn2 btn2-ghost" id="dlBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg>
+                Tải thẻ bài
+              </button>
+            </div>
+            <div class="act-row">
+              <button class="btn2 btn2-ghost" data-go="wall">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/></svg>
+                Khoe lên Khu vườn chung
+              </button>
+            </div>
+            <a class="again" href="#" data-go="quiz">Mở thêm một quả trứng khác? Phá án lại →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ WARRANTY ============ -->
+      <div class="screen" id="sc-warranty">
+        <div class="panel">
+          <div id="warrantyFormWrap">
+            <h2>Cấp cứu mầm cây</h2>
+            <p class="sub">Chăm đúng hướng dẫn mà sau <b>10 ngày</b> mầm vẫn "ngủ quên"? Điền nhanh form này — đội Mầm Mù sẽ gửi tặng bạn 01 viên nang hạt giống mới hoàn toàn miễn phí theo cam kết <b>Bảo hành Mầm Xanh 1 đổi 1</b>.</p>
+            <form id="warrantyForm">
+              <p id="wAs" style="display:none;margin:-4px 0 14px;font-size:.78rem;color:var(--ink-soft);">Đang gửi với tư cách <b style="color:var(--green-deep);"></b></p>
+              <div class="field">
+                <label for="wName">Tên của bạn</label>
+                <input id="wName" type="text" placeholder="Ví dụ: Minh Anh" required>
+              </div>
+              <div class="field">
+                <label for="wContact">Zalo / Email liên hệ</label>
+                <input id="wContact" type="text" placeholder="Số Zalo hoặc email để nhận viên nang mới" required>
+              </div>
+              <div class="field">
+                <label for="wDate">Ngày gieo hạt</label>
+                <input id="wDate" type="date" required>
+              </div>
+              <div class="field">
+                <label for="wDesc">Mô tả tình trạng chậu cây</label>
+                <textarea id="wDesc" placeholder="Ví dụ: Đất vẫn ẩm, đặt cạnh cửa sổ nhưng sau 10 ngày chưa thấy mầm nào nhú..." required></textarea>
+              </div>
+              <div class="field">
+                <label>Ảnh chậu cây (bắt buộc)</label>
+                <label class="photo-drop" for="wPhoto">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E9B6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 8px;display:block;"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6" fill="#3E9B6C" stroke="none"/><path d="M4 17l4.5-4.5 3 3L15 12l5 5"/></svg>
+                  Chạm để chọn ảnh từ máy
+                </label>
+                <input id="wPhoto" type="file" accept="image/*" required>
+                <img class="photo-preview" id="wPreview" alt="Ảnh bạn gửi">
+              </div>
+              <button class="water-btn" type="submit" id="wSubmit" style="margin-top:6px;">Gửi yêu cầu bảo hành</button>
+              <p id="wError" style="display:none;margin-top:12px;font-size:.85rem;font-weight:600;color:#D95D78;background:#FFF0F4;border-radius:12px;padding:10px 14px;"></p>
+            </form>
+            <div class="policy">Cam kết: phản hồi trong 24 giờ, giao viên nang mới tại trường hoặc gửi qua quý cửa hàng đối tác trong 3 ngày.</div>
+          </div>
+          <div class="ok-box" id="warrantyOk">
+            <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9B6C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h2>Đã nhận yêu cầu!</h2>
+            <p style="color:var(--ink-soft);font-size:.92rem;max-width:340px;margin:8px auto 20px;">Đội "Bảo hành Mầm Xanh" sẽ liên hệ bạn trong 24 giờ. Trong lúc chờ, hãy ghé Khu vườn chung để xem cây của cả trường nhé!</p>
+            <button class="btn2 btn2-primary" data-go="wall" style="width:auto;">Đến Khu vườn chung</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ WALL ============ -->
+      <div class="screen" id="sc-wall">
+        <div class="panel">
+          <h2>Khu vườn chung</h2>
+          <p class="sub">Nơi cả trường treo ảnh cây và lời ước nguyện mùa thi — mỗi mầm xanh là một mong ước đang lớn lên.</p>
+          <form class="wall-form" id="wallForm">
+            <p id="wallAs" style="display:none;margin:-2px 0 0;font-size:.78rem;color:var(--ink-soft);">Đang gửi với tư cách <b style="color:var(--green-deep);"></b></p>
+            <div class="field" style="margin:0;">
+              <input id="wallName" type="text" placeholder="Tên của bạn" maxlength="24" required>
+            </div>
+            <div class="field" style="margin:0;">
+              <select id="wallChar">
+                <option value="">Mầm của mình là... (nếu đã phá án)</option>
+                <option value="sunny">Sunny — Hướng Dương Lùn</option>
+                <option value="goldie">Goldie — Cúc Vạn Thọ</option>
+                <option value="basi">Basi — Húng Quế Ngọt</option>
+                <option value="tomi">Tomi — Cà Chua Bi</option>
+                <option value="mimi">Mimi — Cây Xấu Hổ</option>
+                <option value="loki">Loki — Cỏ Bốn Lá (Secret!)</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <textarea id="wallMsg" placeholder="Lời ước nguyện mùa thi của bạn..." maxlength="160" required style="min-height:70px;"></textarea>
+            </div>
+            <button class="water-btn" type="submit" style="margin-top:0;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              Gieo thêm một ước nguyện
+            </button>
+          </form>
+          <div class="wall-posts" id="wallPosts"></div>
+          <div class="wall-cta">
+            <a class="again" href="#" data-go="home">← Về trang chính của Trạm</a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+    </div>
+  </div>
+</div>
+
+<div class="foot-app">
+  MẦM MÙ — Eco Blind Egg · <a href="index.html">Trang chủ</a> · <a href="san-pham.html">Bộ sưu tập</a> · <a href="lien-he.html">Bảo hành &amp; liên hệ</a>
+</div>
+
+<script src="/js/site.js"></script>
+<script>
+/* ================= DỮ LIỆU THẬT: 6 ĐẠI SỨ TỪ DATABASE ================= */
+/* CHARS được nạp từ API /api/characters (bảng characters trong SQLite).
+   AVATARS & CARD_BG là bộ IP nhóm tự vẽ, dùng chung qua js/site.js. */
+const AVATARS = MM.AVATARS;
+const CHARS = {};
+async function loadChars(){
+  const rows = await MM.api('/characters');
+  rows.forEach(c=>{
+    const stats = JSON.parse(c.stats_json||'[]');
+    CHARS[c.code] = {
+      name:c.name, species:c.species,
+      rarity:`${c.rarityLabel} · ${c.dropRate}%`,
+      rarityKey:c.rarity,
+      rateLabel:(stats[0]&&stats[0].label)||'Đặc sắc', ratePct:(stats[0]&&stats[0].value)||100,
+      bg:MM.CARD_BG[c.code]||'linear-gradient(150deg,#E4F6EB,#C9EDD8)',
+      color:c.color,
+      msg:c.message, sign:c.appearance, tip:c.careTip,
+      secret:c.rarity==='secret'
+    };
+  });
+  fillWallCharOptions();
+}
+
+/* ================= QUIZ DATA (Decision Tree) ================= */
+const QUIZ = [
+  {
+    sense:'Xúc giác', hint:'Dùng đầu ngón tay chạm nhẹ vào chiếc lá thật vừa nhú. Điều gì xảy ra?',
+    options:[
+      {label:'Chiếc lá từ từ khép cụp lại như đang e thẹn!', result:'mimi'},
+      {label:'Lá đứng yên, không cụp lại', next:1}
+    ]
+  },
+  {
+    sense:'Khứu giác', hint:'Vuốt nhẹ mặt lá rồi đưa ngón tay lên mũi ngửi thử nhé!',
+    options:[
+      {label:'Tỏa mùi thơm the mát dễ chịu như tinh dầu', result:'basi'},
+      {label:'Mùi hăng ngai ngái, thân cây màu tím hồng nhiều lông tơ', result:'tomi'},
+      {label:'Không có mùi rõ rệt', next:2}
+    ]
+  },
+  {
+    sense:'Thị giác', hint:'Nhìn kỹ hình dáng chiếc lá thật đang xòe ra:',
+    options:[
+      {label:'4 phiến lá hình trái tim xếp thành chong chóng', result:'loki'},
+      {label:'Lá xẻ răng cưa sâu như chiếc lông vũ nhỏ', result:'goldie'},
+      {label:'Lá bầu tròn, thân mập mạp vươn cao về phía nắng', result:'sunny'}
+    ]
+  }
+];
+
+/* ================= NAVIGATION ================= */
+const screens = document.querySelectorAll('.screen');
+const backBtn = document.getElementById('backBtn');
+let history = ['home'];
+function go(name){
+  screens.forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('sc-'+name);
+  if(el) el.classList.add('active');
+  if(name!=='home'){ history.push(name); } else { history=['home']; }
+  backBtn.classList.toggle('show', history.length>1);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(el=>{
+  el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.go);});
+});
+backBtn.addEventListener('click',()=>{
+  history.pop();
+  go(history[history.length-1]||'home');
+});
+
+/* ================= HATCH: water button + day track ================= */
+const waterBtn = document.getElementById('waterBtn');
+const careTips = document.getElementById('careTips');
+waterBtn.addEventListener('click',()=>{
+  careTips.classList.add('show');
+  waterBtn.disabled = true;
+  waterBtn.innerHTML = 'Đã ghi nhận giọt nước đầu tiên!';
+  const day1 = new Date().toDateString();
+  localStorage.setItem('mm_watered','1');
+  localStorage.setItem('mm_day1', day1);
+  // Ghi nhận vào server để thống kê (thất bại im lặng — không ảnh hưởng trải nghiệm)
+  MM.apiPost('/track/hatch', {anonId: MM.anonId(), day1Date: new Date().toISOString()}).catch(()=>{});
+  buildTrack();
+  burst(24);
+});
+if(localStorage.getItem('mm_watered')==='1'){
+  waterBtn.disabled = true;
+  waterBtn.innerHTML = 'Đã ghi nhận giọt nước đầu tiên!';
+  careTips.classList.add('show');
+}
+function buildTrack(){
+  const day1 = localStorage.getItem('mm_day1');
+  const track = document.getElementById('dayTrack');
+  if(!day1){ track.innerHTML=''; return; }
+  const start = new Date(day1);
+  const today = new Date();
+  const diff = Math.floor((today-start)/86400000)+1;
+  let html='';
+  for(let i=1;i<=10;i++){
+    const cls = i<diff?'passed':(i===diff?'today':'');
+    html += `<div class="d ${cls}"><i></i>Ngày ${i}</div>`;
+  }
+  track.innerHTML = html;
+}
+buildTrack();
+
+/* ================= QUIZ ================= */
+let qi = 0;
+const senseChip=document.getElementById('senseChip'),qNum=document.getElementById('qNum'),
+qTitle=document.getElementById('qTitle'),qHint=document.getElementById('qHint'),
+opts=document.getElementById('opts'),progBar=document.getElementById('progBar');
+function renderQ(){
+  const q = QUIZ[qi];
+  senseChip.textContent = q.sense;
+  qNum.textContent = `Câu ${qi+1}/3`;
+  progBar.style.width = ((qi+1)/3*100)+'%';
+  qTitle.textContent = ['Cảm nhận bằng tay','Cảm nhận bằng mũi','Cảm nhận bằng mắt'][qi];
+  qHint.textContent = q.hint;
+  opts.innerHTML = '';
+  q.options.forEach((o,idx)=>{
+    const b = document.createElement('button');
+    b.className='opt';
+    b.innerHTML = `<span class="key">${'ABC'[idx]}</span><span>${o.label}</span>`;
+    b.addEventListener('click',()=>pick(o));
+    opts.appendChild(b);
+  });
+}
+function pick(o){
+  if(o.next!==undefined){ qi=o.next; renderQ(); }
+  else showResult(o.result);
+}
+function showResult(id){
+  const c = CHARS[id];
+  document.getElementById('pcRarity').textContent = c.rarity;
+  document.getElementById('pcRarity').style.color = c.color;
+  document.getElementById('pcAvatar').innerHTML = AVATARS[id];
+  document.getElementById('pcName').textContent = c.name;
+  document.getElementById('pcSpecies').textContent = c.species;
+  document.getElementById('pcMsg').textContent = c.msg;
+  document.getElementById('pcSign').textContent = c.sign;
+  document.getElementById('pcTip').textContent = c.tip;
+  document.getElementById('pcRateLabel').textContent = c.rateLabel;
+  const bar = document.getElementById('pcRateBar');
+  bar.style.width = c.ratePct+'%';
+  bar.style.background = c.rarityKey==='secret' ? 'linear-gradient(90deg,#E8B84B,#F3CE6B)' : 'var(--green)';
+  const banner = document.getElementById('unlockBanner');
+  banner.classList.add('show');
+  banner.textContent = 'Bạn đã phá án thành công bằng 3 giác quan! Đây là đại sứ của riêng bạn:';
+  const secretEl = document.getElementById('pcSecret');
+  if(c.secret){ secretEl.style.display='block'; secretEl.textContent='Đặc quyền Secret: chụp ảnh màn hình thẻ bài này cùng chậu Cỏ 4 Lá của cậu đăng lên Story và tag @MamMu.Eco để nhận ngay phần quà bí mật từ chúng mình nhé!'; }
+  else secretEl.style.display='none';
+  const card = document.getElementById('pCard');
+  card.style.background = c.bg;
+  card.style.color = c.rarityKey==='secret' ? '#EAF6EE' : 'var(--ink)';
+  if(c.rarityKey==='secret'){
+    card.querySelectorAll('.pc-species,.pc-rate').forEach(el=>el.style.color='#B9D8C4');
+    card.querySelector('.pc-msg').style.background='rgba(255,255,255,.1)';
+    card.querySelector('.pc-msg').style.color='#EAF6EE';
+    card.querySelectorAll('.pc-fact').forEach(el=>{el.style.background='rgba(255,255,255,.1)';el.style.color='#D9EBDF';});
+    card.style.outline='3px solid rgba(232,184,75,.8)';
+    burst(160);
+  } else if(c.rarityKey==='rare'){ burst(60); }
+  currentChar = id;
+  go('result');
+  localStorage.setItem('mm_last_char', id);
+  // Lưu kết quả phá án vào database (thống kê đại sứ được săn nhiều nhất)
+  MM.apiPost('/track/quiz', {characterCode: id, anonId: MM.anonId()}).catch(()=>{});
+}
+let qiStart=0, currentChar=null;
+function startQuiz(){ qi=0; renderQ(); go('quiz'); }
+
+/* confetti */
+const cvs=document.getElementById('confetti'),ctx=cvs.getContext('2d');
+let parts=[],anim=null;
+function sizeCvs(){cvs.width=innerWidth;cvs.height=innerHeight;cvs.style.display='block';}
+function burst(n){
+  sizeCvs();
+  const colors=['#E8B84B','#3E9B6C','#8A6BC7','#FF9AA5','#7FCB9E','#FFD9A0'];
+  for(let i=0;i<n;i++){
+    parts.push({
+      x:innerWidth/2+(Math.random()-.5)*140, y:innerHeight*0.35,
+      vx:(Math.random()-.5)*9, vy:Math.random()*-9-3,
+      g:.22+Math.random()*.12, s:5+Math.random()*6,
+      r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3,
+      c:colors[Math.floor(Math.random()*colors.length)], life:110+Math.random()*50
+    });
+  }
+  if(!anim) tick();
+}
+function tick(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  parts = parts.filter(p=>p.life>0);
+  if(parts.length===0){ cvs.style.display='none'; anim=null; return; }
+  parts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.r+=p.vr; p.life--;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    ctx.fillStyle=p.c;ctx.globalAlpha=Math.min(1,p.life/40);
+    ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore();
+  });
+  anim=requestAnimationFrame(tick);
+}
+
+/* share + download card */
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+  const c = CHARS[currentChar||'sunny'];
+  const text = `Mình vừa phá án trúng đại sứ ${c.name} (${c.species}) — ${c.rarity} tại Trạm Thám Tử Mầm Xanh của MẦM MÙ! @MamMu.Eco`;
+  if(navigator.share){ try{ await navigator.share({title:'Mầm Mù — Thẻ bài '+c.name, text}); }catch(e){} }
+  else { try{ await navigator.clipboard.writeText(text); flash('Đã copy nội dung chia sẻ — dán lên Story kèm tag @MamMu.Eco nhé!'); }catch(e){} }
+});
+document.getElementById('dlBtn').addEventListener('click',()=>{
+  const c = CHARS[currentChar||'sunny'];
+  const W=600,H=840, scale=2;
+  const cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  const g=cv.getContext('2d');g.scale(scale,scale);
+  // bg
+  const grad=g.createLinearGradient(0,0,W,H);
+  if(c.rarityKey==='secret'){grad.addColorStop(0,'#1F6B4A');grad.addColorStop(1,'#0F4A34');}
+  else{grad.addColorStop(0,'#FFF9EA');grad.addColorStop(1,'#FDEBD4');}
+  g.fillStyle=grad;g.beginPath();g.roundRect(0,0,W,H,34);g.fill();
+  g.strokeStyle = c.rarityKey==='secret'?'#E8B84B':'#3E9B6C';
+  g.lineWidth=6;g.beginPath();g.roundRect(14,14,W-28,H-28,24);g.stroke();
+  // decorative circles
+  g.globalAlpha=.25;g.fillStyle=c.rarityKey==='secret'?'#E8B84B':'#C9EDD8';
+  g.beginPath();g.arc(W-90,110,70,0,7);g.fill();
+  g.beginPath();g.arc(80,H-110,60,0,7);g.fill();
+  g.globalAlpha=1;
+  const ink = c.rarityKey==='secret'?'#EAF6EE':'#21402E';
+  const soft = c.rarityKey==='secret'?'#B9D8C4':'#516A58';
+  // rarity
+  g.font='800 20px "Be Vietnam Pro",sans-serif';g.textAlign='center';
+  g.fillStyle=c.color;g.fillText(c.rarity.toUpperCase(),W/2,86);
+  // name
+  g.fillStyle=ink;g.font='800 84px "Baloo 2",cursive';
+  g.fillText(c.name,W/2,210);
+  g.font='600 30px "Be Vietnam Pro",sans-serif';g.fillStyle=soft;
+  g.fillText(c.species,W/2,255);
+  // divider
+  g.strokeStyle=c.rarityKey==='secret'?'rgba(232,184,75,.7)':'rgba(62,155,108,.5)';
+  g.lineWidth=2;g.setLineDash([8,8]);g.beginPath();g.moveTo(70,295);g.lineTo(W-70,295);g.stroke();g.setLineDash([]);
+  // message wrapped
+  g.font='italic 24px "Be Vietnam Pro",sans-serif';g.fillStyle=ink;
+  wrapText(g,c.msg,W/2,340,W-130,36);
+  // sign + tip
+  g.font='500 20px "Be Vietnam Pro",sans-serif';g.fillStyle=soft;
+  wrapText(g,c.sign,W/2,H-150,W-110,29);
+  wrapText(g,c.tip,W/2,H-95,W-110,29);
+  // footer
+  g.font='800 22px "Be Vietnam Pro",sans-serif';g.fillStyle=c.rarityKey==='secret'?'#E8B84B':'#1F6B4A';
+  g.fillText('MẦM MÙ — Eco Blind Egg · @MamMu.Eco',W/2,H-36);
+  // download
+  const a=document.createElement('a');
+  a.download=`mam-mu-the-bai-${c.name.toLowerCase()}.png`;
+  a.href=cv.toDataURL('image/png');
+  a.click();
+  flash('Đã tải thẻ bài — khoe lên Story và tag @MamMu.Eco nhé!');
+});
+function wrapText(g,text,x,y,maxW,lh){
+  const words=text.split(' ');let line='',yy=y;
+  words.forEach(w=>{
+    const test=line+w+' ';
+    if(g.measureText(test).width>maxW && line){ g.fillText(line.trim(),x,yy); line=w+' '; yy+=lh; }
+    else line=test;
+  });
+  g.fillText(line.trim(),x,yy);
+}
+function flash(msg){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#153F2C;color:#fff;font-weight:700;font-size:.85rem;padding:13px 22px;border-radius:99px;box-shadow:0 14px 30px -12px rgba(0,0,0,.4);z-index:400;max-width:90vw;text-align:center;';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+}
+
+/* ================= WARRANTY ================= */
+document.getElementById('wPhoto').addEventListener('change',e=>{
+  const f=e.target.files[0];
+  if(f){
+    const img=document.getElementById('wPreview');
+    img.src=URL.createObjectURL(f);
+    img.classList.add('show');
+  }
+});
+document.getElementById('warrantyForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errBox=document.getElementById('wError');
+  errBox.style.display='none';
+  const btn=document.getElementById('wSubmit');
+  btn.disabled=true;btn.style.opacity=.6;
+  try{
+    const fd=new FormData();
+    fd.append('name', document.getElementById('wName').value);
+    fd.append('contact', document.getElementById('wContact').value);
+    fd.append('plantedDate', document.getElementById('wDate').value);
+    fd.append('description', document.getElementById('wDesc').value);
+    const photo=document.getElementById('wPhoto').files[0];
+    if(photo) fd.append('photo', photo);
+    await MM.api('/warranty', {method:'POST', body:fd});
+    document.getElementById('warrantyFormWrap').style.display='none';
+    document.getElementById('warrantyOk').classList.add('show');
+    burst(30);
+  }catch(err){
+    errBox.textContent=err.message;
+    errBox.style.display='block';
+    btn.disabled=false;btn.style.opacity=1;
+  }
+});
+
+/* ================= KHU VƯỜN CHUNG — dữ liệu thật từ database ================= */
+const AV_COLORS=['#3E9B6C','#8A6BC7','#E8762C','#4A90BF','#D95D78','#C4702E'];
+
+function fillWallCharOptions(){
+  const sel=document.getElementById('wallChar');
+  const current=sel.value;
+  sel.innerHTML='<option value="">Mầm của mình là... (nếu đã phá án)</option>'+
+    Object.entries(CHARS).map(([code,c])=>`<option value="${MM.esc(code)}">${MM.esc(c.name)} — ${MM.esc(c.species)}</option>`).join('');
+  if(current) sel.value=current;
+}
+
+async function renderWall(){
+  const wrap=document.getElementById('wallPosts');
+  try{
+    const data=await MM.api('/garden');
+    if(!data.posts.length){
+      wrap.innerHTML='<p style="text-align:center;color:var(--ink-soft);font-size:.9rem;padding:18px 0;">Khu vườn còn đang trống trơn — hãy là người đầu tiên gieo một ước nguyện nhé! 🌱</p>';
+      return;
+    }
+    wrap.innerHTML=data.posts.map(p=>{
+      const ch=CHARS[p.characterCode];
+      const tag=ch?`<span class="ptag" style="background:var(--mint-soft);color:var(--green-deep);">${MM.esc(ch.name)} · ${MM.esc(ch.rarity)}</span>`
+                  :(p.rarityLabel?`<span class="ptag" style="background:var(--mint-soft);color:var(--green-deep);">${MM.esc(p.characterName)}</span>`:'');
+      const color=AV_COLORS[(p.name||'').length%AV_COLORS.length];
+      const init=(p.name||'?').trim().charAt(0).toUpperCase();
+      return `<div class="post">
+        <div class="avatar" style="background:${color}">${MM.esc(init)}</div>
+        <div>
+          <div class="p-head"><b>${MM.esc(p.name)}</b><span class="when">${MM.timeAgo(p.createdAt)}</span>${tag}</div>
+          <p>${MM.esc(p.wish)}</p>
+        </div>
+      </div>`;
+    }).join('');
+  }catch(e){
+    wrap.innerHTML='<p style="text-align:center;color:var(--ink-soft);font-size:.9rem;padding:18px 0;">Chưa tải được khu vườn chung ('+MM.esc(e.message)+').</p>';
+  }
+}
+
+document.getElementById('wallForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]');
+  btn.disabled=true;btn.style.opacity=.6;
+  try{
+    const r=await MM.apiPost('/garden',{
+      name:document.getElementById('wallName').value,
+      characterCode:document.getElementById('wallChar').value,
+      wish:document.getElementById('wallMsg').value
+    });
+    document.getElementById('wallForm').reset();
+    burst(20);
+    flash(r.message||'Ước nguyện của bạn đã được gieo vào khu vườn chung!');
+  }catch(err){
+    flash(err.message);
+  }finally{
+    btn.disabled=false;btn.style.opacity=1;
+  }
+});
+renderWall();
+
+/* Tài khoản người dùng — cập nhật link đăng nhập + tự điền form khi đã đăng nhập */
+MM.loadAuth().then(u=>{
+  if(!u) return;
+  // Form ước nguyện: điền sẵn tên tài khoản, cho phép bỏ trống (server dùng tên tài khoản làm mặc định)
+  document.getElementById('wallName').value=u.name;
+  document.getElementById('wallName').removeAttribute('required');
+  const wallAs=document.getElementById('wallAs');
+  wallAs.style.display='block';
+  wallAs.querySelector('b').textContent=u.name;
+  // Form bảo hành: điền sẵn tên + email
+  document.getElementById('wName').value=u.name;
+  document.getElementById('wContact').value=u.email;
+  const wAs=document.getElementById('wAs');
+  wAs.style.display='block';
+  wAs.querySelector('b').textContent=u.name;
+}).catch(()=>{});
+
+/* Nạp 6 đại sứ từ database — khởi động sau khi có dữ liệu */
+loadChars().catch(e=>{
+  console.warn('Không tải được dữ liệu đại sứ:', e.message);
+  flash('Không tải được dữ liệu Trạm Thám Tử — server chưa chạy?');
+});
+</script>
+</body>
+</html>

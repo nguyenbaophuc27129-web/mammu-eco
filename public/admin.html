@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — MẦM MÙ Eco Blind Egg</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F1; --cream-2:#F3EFE3; --ink:#21402E; --ink-soft:#516A58;
+  --green:#3E9B6C; --green-deep:#1F6B4A; --green-dark:#153F2C;
+  --mint:#C9EDD8; --mint-soft:#E4F6EB; --pink:#FFD3DD; --sun:#FFEFB0;
+  --gold:#E8B84B; --danger:#D95D78;
+  --radius:18px;
+  --shadow:0 14px 34px -16px rgba(21,63,44,.28);
+  --shadow-sm:0 6px 18px -10px rgba(21,63,44,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.6;font-size:15px;}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.2;}
+a{color:var(--green-deep);}
+button{font-family:inherit;cursor:pointer;border:none;}
+input,select,textarea{font-family:inherit;font-size:.92rem;padding:10px 14px;border:1.5px solid rgba(33,64,46,.18);border-radius:12px;background:#fff;color:var(--ink);width:100%;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);}
+label{font-weight:700;font-size:.82rem;display:block;margin:14px 0 6px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.6px;}
+
+/* ---------- LOGIN ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.login-card{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:44px 40px;width:100%;max-width:420px;text-align:center;}
+.login-card .logo{font-family:'Baloo 2';font-weight:800;font-size:1.6rem;}
+.login-card .logo small{display:block;font-size:.62rem;letter-spacing:3px;color:var(--green);text-transform:uppercase;font-family:'Be Vietnam Pro';font-weight:700;}
+.login-card p.hint{color:var(--ink-soft);font-size:.85rem;margin:10px 0 22px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.92rem;padding:12px 22px;border-radius:99px;transition:.25s;white-space:nowrap;}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 22px -10px rgba(62,155,108,.65);}
+.btn-primary:hover{background:var(--green-deep);}
+.btn-primary:disabled{opacity:.55;cursor:wait;}
+.btn-ghost{background:var(--mint-soft);color:var(--green-deep);}
+.btn-danger{background:#FFF0F4;color:var(--danger);}
+.btn-sm{padding:7px 14px;font-size:.8rem;border-radius:10px;}
+.error{display:none;margin-top:14px;background:#FFF0F4;color:var(--danger);font-weight:600;font-size:.85rem;border-radius:12px;padding:10px 14px;}
+
+/* ---------- APP LAYOUT ---------- */
+#app{display:none;min-height:100vh;}
+.topbar{background:var(--green-dark);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:50;}
+.topbar .tb-brand{font-family:'Baloo 2';font-weight:800;font-size:1.15rem;}
+.topbar .tb-brand small{display:block;font-size:.58rem;letter-spacing:2.5px;color:var(--mint);text-transform:uppercase;font-family:'Be Vietnam Pro';font-weight:700;}
+.topbar .tb-right{display:flex;gap:10px;align-items:center;font-size:.85rem;}
+.topbar .tb-right a{color:var(--mint);text-decoration:none;font-weight:600;}
+.topbar button.tb-btn{background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.82rem;padding:8px 16px;border-radius:99px;}
+.topbar button.tb-btn:hover{background:var(--green);}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 68px);}
+.side{background:#fff;border-right:1px solid rgba(33,64,46,.08);padding:20px 14px;display:flex;flex-direction:column;gap:4px;}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-weight:600;font-size:.9rem;color:var(--ink-soft);padding:11px 14px;border-radius:12px;transition:.2s;}
+.side button:hover{background:var(--cream-2);}
+.side button.active{background:var(--mint-soft);color:var(--green-deep);font-weight:700;}
+.side button .bdg{margin-left:auto;background:var(--danger);color:#fff;font-size:.66rem;font-weight:800;border-radius:99px;padding:2px 8px;display:none;}
+.side button .bdg.show{display:inline-block;}
+.main{padding:30px 34px;max-width:1100px;}
+.main h1{font-size:1.7rem;margin-bottom:6px;}
+.main .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:26px;}
+.pane{display:none;}
+.pane.active{display:block;}
+
+/* ---------- COMPONENTS ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.stat{background:#fff;border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);}
+.stat b{font-family:'Baloo 2';font-size:1.9rem;font-weight:800;display:block;line-height:1.1;}
+.stat span{font-size:.8rem;color:var(--ink-soft);font-weight:600;}
+.stat.warn b{color:var(--danger);}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:24px;margin-bottom:20px;}
+.card h3{font-size:1.1rem;margin-bottom:14px;}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft);padding:8px 10px;border-bottom:2px solid var(--cream-2);}
+td{padding:10px;border-bottom:1px solid var(--cream-2);vertical-align:top;}
+tr:hover td{background:var(--cream);}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap;}
+.t-new{background:var(--pink);color:var(--danger);}
+.t-processing{background:var(--sun);color:#A8842A;}
+.t-done,.t-approved,.t-replaced{background:var(--mint);color:var(--green-deep);}
+.t-spam,.t-rejected{background:#EEE9E4;color:#8B8073;}
+.t-pending{background:var(--sun);color:#A8842A;}
+select.mini{width:auto;padding:6px 10px;font-size:.8rem;border-radius:9px;}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.msg-cell{max-width:280px;white-space:pre-wrap;word-break:break-word;color:var(--ink-soft);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;}
+.form-grid .full{grid-column:1/-1;}
+.empty{color:var(--ink-soft);text-align:center;padding:28px 10px;font-size:.9rem;}
+.char-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.char-picker button{background:var(--cream-2);border-radius:99px;padding:7px 16px;font-weight:700;font-size:.84rem;color:var(--ink-soft);}
+.char-picker button.active{background:var(--green);color:#fff;}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green-dark);color:#fff;font-weight:700;font-size:.86rem;padding:13px 24px;border-radius:99px;box-shadow:var(--shadow);opacity:0;transition:.3s;z-index:200;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.thumb{width:74px;height:56px;object-fit:cover;border-radius:10px;border:1px solid rgba(33,64,46,.12);}
+.garden-wish{max-width:300px;}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .side{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid rgba(33,64,46,.08);}
+  .side button{white-space:nowrap;width:auto;}
+  .side button .bdg{display:none !important;}
+  .main{padding:20px;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .tbl-scroll{overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <div class="logo">🌱 MẦM MÙ<small>Admin Panel</small></div>
+    <p class="hint">Đăng nhập để quản lý dữ liệu website — yêu cầu, bảo hành, khu vườn chung, đội ngũ và cài đặt.</p>
+    <form id="loginForm">
+      <label for="lUser" style="text-align:left;">Tên đăng nhập</label>
+      <input id="lUser" type="text" autocomplete="username" required>
+      <label for="lPass" style="text-align:left;">Mật khẩu</label>
+      <input id="lPass" type="password" autocomplete="current-password" required>
+      <div class="error" id="loginErr"></div>
+      <button class="btn btn-primary" type="submit" id="loginBtn" style="width:100%;margin-top:20px;">Đăng nhập</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+  <div class="topbar">
+    <div class="tb-brand">🌱 MẦM MÙ<small>Admin Panel</small></div>
+    <div class="tb-right">
+      <a href="index.html" target="_blank">Xem website ↗</a>
+      <span id="whoami" style="opacity:.85;"></span>
+      <button class="tb-btn" id="logoutBtn">Đăng xuất</button>
+    </div>
+  </div>
+  <div class="layout">
+    <nav class="side" id="sideNav">
+      <button data-pane="overview" class="active">📊 Tổng quan</button>
+      <button data-pane="inquiries">📩 Yêu cầu liên hệ <span class="bdg" id="bdgInq"></span></button>
+      <button data-pane="warranties">🛡️ Bảo hành <span class="bdg" id="bdgWar"></span></button>
+      <button data-pane="garden">🌿 Khu vườn chung <span class="bdg" id="bdgGar"></span></button>
+      <button data-pane="users">👤 Người dùng</button>
+      <button data-pane="team">👥 Đội ngũ</button>
+      <button data-pane="characters">🃏 Nhân vật</button>
+      <button data-pane="products">💰 Sản phẩm &amp; giá</button>
+      <button data-pane="settings">⚙️ Cài đặt site</button>
+      <button data-pane="password">🔑 Đổi mật khẩu</button>
+    </nav>
+    <div class="main">
+
+      <!-- TỔNG QUAN -->
+      <div class="pane active" id="pane-overview">
+        <h1>Tổng quan</h1>
+        <p class="sub">Số liệu trực tiếp từ cơ sở dữ liệu SQLite của website.</p>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="card">
+          <h3>Đại sứ được phá án nhiều nhất (Trạm Thám Tử)</h3>
+          <div id="topChars" class="empty">Chưa có lượt phá án nào.</div>
+        </div>
+        <div class="card">
+          <h3>Yêu cầu mới nhất</h3>
+          <div id="recentInq" class="empty">Chưa có yêu cầu nào.</div>
+        </div>
+      </div>
+
+      <!-- YÊU CẦU -->
+      <div class="pane" id="pane-inquiries">
+        <h1>Yêu cầu liên hệ</h1>
+        <p class="sub">Tất cả tin nhắn từ form "Gửi yêu cầu" ở trang Liên hệ — đặt hàng B2C, sỉ B2B, ký gửi, đối tác xanh.</p>
+        <div class="card tbl-scroll">
+          <div style="margin-bottom:14px;">
+            <select class="mini" id="inqFilter">
+              <option value="">Tất cả trạng thái</option>
+              <option value="new">Mới</option>
+              <option value="processing">Đang xử lý</option>
+              <option value="done">Hoàn tất</option>
+              <option value="spam">Spam</option>
+            </select>
+          </div>
+          <div id="inqList" class="empty">Đang tải…</div>
+        </div>
+      </div>
+
+      <!-- BẢO HÀNH -->
+      <div class="pane" id="pane-warranties">
+        <h1>Bảo hành Mầm Xanh</h1>
+        <p class="sub">Yêu cầu 1 đổi 1 từ Trạm Thám Tử — kèm ảnh chậu mầm khách gửi.</p>
+        <div class="card tbl-scroll">
+          <div style="margin-bottom:14px;">
+            <select class="mini" id="warFilter">
+              <option value="">Tất cả trạng thái</option>
+              <option value="new">Mới</option>
+              <option value="processing">Đang xử lý</option>
+              <option value="replaced">Đã gửi viên nang mới</option>
+              <option value="rejected">Từ chối</option>
+            </select>
+          </div>
+          <div id="warList" class="empty">Đang tải…</div>
+        </div>
+      </div>
+
+      <!-- KHU VƯỜN -->
+      <div class="pane" id="pane-garden">
+        <h1>Khu vườn chung</h1>
+        <p class="sub">Duyệt ước nguyện của cộng đồng — chỉ bài "Đã duyệt" mới hiển thị trên website.</p>
+        <div class="card tbl-scroll">
+          <div style="margin-bottom:14px;">
+            <select class="mini" id="garFilter">
+              <option value="pending">Chờ duyệt</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="rejected">Từ chối</option>
+              <option value="">Tất cả</option>
+            </select>
+          </div>
+          <div id="garList" class="empty">Đang tải…</div>
+        </div>
+      </div>
+
+      <!-- NGƯỜI DÙNG -->
+      <div class="pane" id="pane-users">
+        <h1>Người dùng đăng ký</h1>
+        <p class="sub">Tài khoản khách mua tự đăng ký tại /tai-khoan.html — bài ước nguyện, bảo hành và liên hệ của họ sẽ gắn với tài khoản.</p>
+        <div class="card tbl-scroll">
+          <div id="userList" class="empty">Đang tải…</div>
+        </div>
+      </div>
+
+      <!-- ĐỘI NGŨ -->
+      <div class="pane" id="pane-team">
+        <h1>Đội ngũ</h1>
+        <p class="sub">Nhập tên thật của 5 thành viên — website trang Đội ngũ sẽ tự cập nhật.</p>
+        <div id="teamList"></div>
+      </div>
+
+      <!-- NHÂN VẬT -->
+      <div class="pane" id="pane-characters">
+        <h1>Nhân vật &amp; thẻ bài</h1>
+        <p class="sub">Sửa nội dung 6 Đại sứ Mầm Xanh — bộ sưu tập và Trạm Thám Tử sẽ tự cập nhật.</p>
+        <div class="card">
+          <div class="char-picker" id="charPicker"></div>
+          <form id="charForm"></form>
+        </div>
+      </div>
+
+      <!-- SẢN PHẨM -->
+      <div class="pane" id="pane-products">
+        <h1>Sản phẩm &amp; giá bán</h1>
+        <p class="sub">Cập nhật giá và mô tả 3 gói — mục "Giá bán" ở trang Bộ sưu tập sẽ tự cập nhật.</p>
+        <div id="prodList"></div>
+      </div>
+
+      <!-- CÀI ĐẶT -->
+      <div class="pane" id="pane-settings">
+        <h1>Cài đặt site</h1>
+        <p class="sub">Thông tin liên hệ và mạng xã hội hiển thị ở footer + trang Liên hệ.</p>
+        <div class="card">
+          <form id="settingsForm">
+            <div class="form-grid">
+              <div><label for="sEmail">Email dự án</label><input id="sEmail" type="email"></div>
+              <div><label for="sPhone">SĐT / Zalo (bỏ trống nếu chưa có)</label><input id="sPhone" type="text"></div>
+              <div class="full"><label for="sAddress">Điểm ký gửi / địa chỉ</label><input id="sAddress" type="text"></div>
+              <div><label for="sTiktok">Link TikTok</label><input id="sTiktok" type="url" placeholder="https://www.tiktok.com/@..."></div>
+              <div><label for="sInsta">Link Instagram</label><input id="sInsta" type="url" placeholder="https://www.instagram.com/..."></div>
+              <div class="full"><label for="sFb">Link Facebook (tuỳ chọn)</label><input id="sFb" type="url" placeholder="https://facebook.com/..."></div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="margin-top:20px;">Lưu cài đặt</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MẬT KHẨU -->
+      <div class="pane" id="pane-password">
+        <h1>Đổi mật khẩu Admin</h1>
+        <p class="sub">Nên đổi ngay mật khẩu mặc định lần đầu đăng nhập.</p>
+        <div class="card">
+          <form id="passForm">
+            <label for="pCur" style="margin-top:0;">Mật khẩu hiện tại</label>
+            <input id="pCur" type="password" autocomplete="current-password" required>
+            <label for="pNew">Mật khẩu mới (tối thiểu 8 ký tự)</label>
+            <input id="pNew" type="password" autocomplete="new-password" required minlength="8">
+            <button class="btn btn-primary" type="submit" style="margin-top:20px;">Đổi mật khẩu</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = (s)=>document.querySelector(s);
+const esc = (s)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+
+async function api(path, opts){
+  const res = await fetch('/api/admin'+path, opts);
+  let data=null; try{ data=await res.json(); }catch{}
+  if(!res.ok){ const e=new Error((data&&data.error)||('Lỗi '+res.status)); e.status=res.status; throw e; }
+  return data;
+}
+const apiPost=(p,body)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+const apiPatch=(p,body)=>api(p,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+const apiPut=(p,body)=>api(p,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600);
+}
+const TYPE_LABEL={b2c:'B2C — lẻ',wholesale:'B2B — sỉ',consignment:'Ký gửi',partner:'Đối tác Xanh',other:'Khác'};
+const INQ_STATUS={new:'Mới',processing:'Đang xử lý',done:'Hoàn tất',spam:'Spam'};
+const WAR_STATUS={new:'Mới',processing:'Đang xử lý',replaced:'Đã gửi nang mới',rejected:'Từ chối'};
+const GAR_STATUS={pending:'Chờ duyệt',approved:'Đã duyệt',rejected:'Từ chối'};
+const fmtDT=s=>{const d=new Date(String(s).replace(' ','T'));return isNaN(d)?s:d.toLocaleString('vi-VN');};
+
+/* ================= AUTH ================= */
+async function checkLogin(){
+  try{ const me=await api('/me'); enterApp(me.username); }
+  catch{ /* chưa đăng nhập */ }
+}
+function enterApp(username){
+  $('#loginWrap').style.display='none';
+  $('#app').style.display='block';
+  $('#whoami').textContent='👤 '+username;
+  loadOverview(); loadInquiries(); loadWarranties(); loadGarden(); loadUsers(); loadTeam(); loadCharsAdmin(); loadProductsAdmin(); loadSettingsAdmin();
+}
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=$('#loginBtn'); btn.disabled=true;
+  $('#loginErr').style.display='none';
+  try{
+    const r=await apiPost('/login',{username:$('#lUser').value,password:$('#lPass').value});
+    enterApp(r.username);
+  }catch(err){
+    $('#loginErr').textContent=err.message; $('#loginErr').style.display='block';
+  }finally{ btn.disabled=false; }
+});
+$('#logoutBtn').addEventListener('click',async()=>{
+  await apiPost('/logout').catch(()=>{});
+  location.reload();
+});
+
+/* ================= NAV ================= */
+document.querySelectorAll('#sideNav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#sideNav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    $('#pane-'+b.dataset.pane).classList.add('active');
+  });
+});
+
+/* ================= TỔNG QUAN ================= */
+async function loadOverview(){
+  try{
+    const o=await api('/overview');
+    $('#statGrid').innerHTML=`
+      <div class="stat ${o.inquiriesNew?'warn':''}"><b>${o.inquiriesNew}</b><span>Yêu cầu liên hệ mới / ${o.inquiriesTotal} tổng</span></div>
+      <div class="stat ${o.warrantiesNew?'warn':''}"><b>${o.warrantiesNew}</b><span>Bảo hành chờ xử lý / ${o.warrantiesTotal} tổng</span></div>
+      <div class="stat ${o.gardenPending?'warn':''}"><b>${o.gardenPending}</b><span>Ước nguyện chờ duyệt / ${o.gardenApproved} đã duyệt</span></div>
+      <div class="stat"><b>${o.quizPlays}</b><span>Lượt phá án tại Trạm Thám Tử</span></div>
+      <div class="stat"><b>${o.hatchCount}</b><span>Lượt "tôi vừa tưới nước đầu tiên"</span></div>
+      <div class="stat"><b>${o.usersTotal||0}</b><span>Người dùng đã đăng ký tài khoản</span></div>`;
+    const bdgs={bdgInq:o.inquiriesNew,bdgWar:o.warrantiesNew,bdgGar:o.gardenPending};
+    for(const [id,v] of Object.entries(bdgs)){
+      const el=$('#'+id); el.textContent=v>99?'99+':v; el.classList.toggle('show',v>0);
+    }
+    $('#topChars').className='';
+    $('#topChars').innerHTML=o.topCharacters.length
+      ? '<table><tr><th>Đại sứ</th><th>Độ hiếm</th><th>Lượt trúng</th></tr>'+o.topCharacters.map(c=>
+          `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.rarityLabel)}</td><td>${c.picks}</td></tr>`).join('')+'</table>'
+      : 'Chưa có lượt phá án nào.';
+    $('#recentInq').className='';
+    $('#recentInq').innerHTML=o.recentInquiries.length
+      ? '<table><tr><th>Thời gian</th><th>Loại</th><th>Tên</th><th>Liên hệ</th></tr>'+o.recentInquiries.map(c=>
+          `<tr><td>${fmtDT(c.createdAt)}</td><td>${TYPE_LABEL[c.type]||esc(c.type)}</td><td>${esc(c.name)}</td><td>${esc(c.contact)}</td></tr>`).join('')+'</table>'
+      : 'Chưa có yêu cầu nào.';
+  }catch(e){ if(e.status===401) location.reload(); }
+}
+
+/* ================= YÊU CẦU ================= */
+async function loadInquiries(){
+  const status=$('#inqFilter').value;
+  try{
+    const rows=await api('/inquiries'+(status?'?status='+status:''));
+    const el=$('#inqList');
+    el.className='';
+    if(!rows.length){ el.className='empty'; el.innerHTML='Chưa có yêu cầu nào.'; return; }
+    el.innerHTML=`<table><tr><th>Thời gian</th><th>Loại</th><th>Tên / Tổ chức</th><th>Liên hệ</th><th>SL</th><th>Nội dung</th><th>Trạng thái</th><th></th></tr>`+
+      rows.map(r=>`<tr>
+        <td>${fmtDT(r.created_at)}</td>
+        <td><span class="tag ${r.status==='new'?'t-new':'t-done'}">${TYPE_LABEL[r.type]||esc(r.type)}</span></td>
+        <td><b>${esc(r.name)}</b></td>
+        <td>${esc(r.contact)}</td>
+        <td>${r.quantity??'—'}</td>
+        <td class="msg-cell">${esc(r.message)}</td>
+        <td><select class="mini" onchange="updateInquiry(${r.id},this.value)">
+          ${Object.entries(INQ_STATUS).map(([k,v])=>`<option value="${k}" ${r.status===k?'selected':''}>${v}</option>`).join('')}
+        </select></td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteInquiry(${r.id})">Xoá</button></td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ toast(e.message); }
+}
+$('#inqFilter').addEventListener('change',loadInquiries);
+window.updateInquiry=async(id,status)=>{ try{ await apiPatch('/inquiries/'+id,{status}); toast('Đã cập nhật trạng thái.'); loadOverview(); }catch(e){ toast(e.message); } };
+window.deleteInquiry=async(id)=>{ if(!confirm('Xoá yêu cầu này vĩnh viễn?')) return; try{ await api('/inquiries/'+id,{method:'DELETE'}); loadInquiries(); loadOverview(); toast('Đã xoá.'); }catch(e){ toast(e.message); } };
+
+/* ================= BẢO HÀNH ================= */
+async function loadWarranties(){
+  const status=$('#warFilter').value;
+  try{
+    const rows=await api('/warranties'+(status?'?status='+status:''));
+    const el=$('#warList'); el.className='';
+    if(!rows.length){ el.className='empty'; el.innerHTML='Chưa có yêu cầu bảo hành nào.'; return; }
+    el.innerHTML=`<table><tr><th>Thời gian</th><th>Khách</th><th>Ngày gieo</th><th>Mô tả</th><th>Ảnh</th><th>Trạng thái</th><th></th></tr>`+
+      rows.map(r=>`<tr>
+        <td>${fmtDT(r.created_at)}</td>
+        <td><b>${esc(r.name)}</b><br><span style="color:var(--ink-soft);">${esc(r.contact)}</span></td>
+        <td>${esc(r.planted_date)||'—'}</td>
+        <td class="msg-cell">${esc(r.description)}</td>
+        <td>${r.photo_path?`<a href="${esc(r.photo_path)}" target="_blank"><img class="thumb" src="${esc(r.photo_path)}" alt="ảnh mầm"></a>`:'—'}</td>
+        <td><select class="mini" onchange="updateWarranty(${r.id},this.value)">
+          ${Object.entries(WAR_STATUS).map(([k,v])=>`<option value="${k}" ${r.status===k?'selected':''}>${v}</option>`).join('')}
+        </select></td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteWarranty(${r.id})">Xoá</button></td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ toast(e.message); }
+}
+$('#warFilter').addEventListener('change',loadWarranties);
+window.updateWarranty=async(id,status)=>{ try{ await apiPatch('/warranties/'+id,{status}); toast('Đã cập nhật.'); loadOverview(); }catch(e){ toast(e.message); } };
+window.deleteWarranty=async(id)=>{ if(!confirm('Xoá yêu cầu bảo hành này?')) return; try{ await api('/warranties/'+id,{method:'DELETE'}); loadWarranties(); loadOverview(); toast('Đã xoá.'); }catch(e){ toast(e.message); } };
+
+/* ================= KHU VƯỜN ================= */
+async function loadGarden(){
+  const status=$('#garFilter').value;
+  try{
+    const rows=await api('/garden'+(status?'?status='+status:''));
+    const el=$('#garList'); el.className='';
+    if(!rows.length){ el.className='empty'; el.innerHTML='Không có bài nào ở trạng thái này.'; return; }
+    el.innerHTML=`<table><tr><th>Thời gian</th><th>Tên</th><th>Đại sứ</th><th class="garden-wish">Ước nguyện</th><th>Trạng thái</th><th></th></tr>`+
+      rows.map(r=>`<tr>
+        <td>${fmtDT(r.created_at)}</td>
+        <td><b>${esc(r.name)}</b></td>
+        <td>${esc(r.characterName||'—')}</td>
+        <td class="msg-cell garden-wish">${esc(r.wish)}</td>
+        <td><span class="tag t-${r.status}">${GAR_STATUS[r.status]}</span></td>
+        <td><div class="row-actions">
+          ${r.status!=='approved'?`<button class="btn btn-ghost btn-sm" onclick="setGarden(${r.id},'approved')">Duyệt</button>`:''}
+          ${r.status!=='rejected'?`<button class="btn btn-sm" style="background:var(--sun);color:#A8842A;" onclick="setGarden(${r.id},'rejected')">Ẩn</button>`:''}
+          <button class="btn btn-danger btn-sm" onclick="deleteGarden(${r.id})">Xoá</button>
+        </div></td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ toast(e.message); }
+}
+$('#garFilter').addEventListener('change',loadGarden);
+window.setGarden=async(id,status)=>{ try{ await apiPatch('/garden/'+id,{status}); toast(status==='approved'?'Đã duyệt — bài sẽ hiển thị trên website.':'Đã cập nhật.'); loadGarden(); loadOverview(); }catch(e){ toast(e.message); } };
+window.deleteGarden=async(id)=>{ if(!confirm('Xoá bài này vĩnh viễn?')) return; try{ await api('/garden/'+id,{method:'DELETE'}); loadGarden(); loadOverview(); toast('Đã xoá.'); }catch(e){ toast(e.message); } };
+
+/* ================= NGƯỜI DÙNG ================= */
+async function loadUsers(){
+  try{
+    const rows=await api('/users');
+    const el=$('#userList'); el.className='';
+    if(!rows.length){ el.className='empty'; el.innerHTML='Chưa có người dùng nào đăng ký.'; return; }
+    el.innerHTML=`<table><tr><th>Thời gian</th><th>Email</th><th>Tên hiển thị</th><th>Ước nguyện</th><th>Bảo hành</th><th>Liên hệ</th></tr>`+
+      rows.map(r=>`<tr>
+        <td style="white-space:nowrap;">${fmtDT(r.created_at)}</td>
+        <td><b>${esc(r.email)}</b></td>
+        <td>${esc(r.display_name)}</td>
+        <td>${r.gardenCount}</td>
+        <td>${r.warrantyCount}</td>
+        <td>${r.inquiryCount}</td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ toast(e.message); }
+}
+
+/* ================= ĐỘI NGŨ ================= */
+async function loadTeam(){
+  try{
+    const rows=await api('/team');
+    $('#teamList').innerHTML=rows.map(m=>`
+      <div class="card">
+        <h3>${esc(m.emoji)} ${esc(m.role_title)} ${m.member_name?`— <span style="color:var(--green-deep)">${esc(m.member_name)}</span>`:''}</h3>
+        <div class="form-grid">
+          <div><label for="tm-name-${m.id}">Tên thành viên</label>
+            <input id="tm-name-${m.id}" value="${esc(m.member_name)}" placeholder="Ví dụ: Nguyễn Minh Anh"></div>
+          <div><label for="tm-nick-${m.id}">Biệt hiệu</label>
+            <input id="tm-nick-${m.id}" value="${esc(m.nickname)}"></div>
+          <div class="full"><label for="tm-desc-${m.id}">Mô tả vai trò</label>
+            <textarea id="tm-desc-${m.id}" rows="2">${esc(m.description)}</textarea></div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="saveTeam(${m.id})">Lưu thay đổi</button>
+      </div>`).join('');
+  }catch(e){ toast(e.message); }
+}
+window.saveTeam=async(id)=>{
+  try{
+    await apiPut('/team/'+id,{
+      memberName:$('#tm-name-'+id).value,
+      nickname:$('#tm-nick-'+id).value,
+      description:$('#tm-desc-'+id).value,
+    });
+    toast('Đã lưu — trang Đội ngũ đã cập nhật.'); loadTeam();
+  }catch(e){ toast(e.message); }
+};
+
+/* ================= NHÂN VẬT ================= */
+let charsCache=[];
+async function loadCharsAdmin(){
+  try{
+    charsCache=await api('/characters');
+    $('#charPicker').innerHTML=charsCache.map((c,i)=>
+      `<button data-i="${i}" class="${i===0?'active':''}" onclick="pickChar(${i})">${esc(c.name)}</button>`).join('');
+    renderCharForm(0);
+  }catch(e){ toast(e.message); }
+}
+function pickChar(i){
+  document.querySelectorAll('#charPicker button').forEach((b,j)=>b.classList.toggle('active',j===i));
+  renderCharForm(i);
+}
+function renderCharForm(i){
+  const c=charsCache[i];
+  $('#charForm').innerHTML=`
+    <div class="form-grid">
+      <div><label for="ch-name">Tên</label><input id="ch-name" value="${esc(c.name)}"></div>
+      <div><label for="ch-species">Loài cây</label><input id="ch-species" value="${esc(c.species)}"></div>
+      <div class="full"><label for="ch-tagline">Điểm nhấn (hiện trên mặt trước thẻ)</label><input id="ch-tagline" value="${esc(c.tagline)}"></div>
+      <div class="full"><label for="ch-msg">Lời nhắn chữa lành (mặt sau thẻ)</label><textarea id="ch-msg" rows="4">${esc(c.message)}</textarea></div>
+      <div class="full"><label for="ch-appear">Dấu hiệu nhận diện (phá án ngày 7)</label><textarea id="ch-appear" rows="2">${esc(c.appearance)}</textarea></div>
+      <div class="full"><label for="ch-tip">Mẹo chăm sóc</label><textarea id="ch-tip" rows="2">${esc(c.care_tip)}</textarea></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:16px;" onclick="saveChar(${c.id})">Lưu nhân vật</button>`;
+}
+window.saveChar=async(id)=>{
+  try{
+    await apiPut('/characters/'+id,{
+      name:$('#ch-name').value, species:$('#ch-species').value, tagline:$('#ch-tagline').value,
+      message:$('#ch-msg').value, appearance:$('#ch-appear').value, careTip:$('#ch-tip').value,
+    });
+    toast('Đã lưu nhân vật.'); loadCharsAdmin();
+  }catch(e){ toast(e.message); }
+};
+
+/* ================= SẢN PHẨM ================= */
+let prodsCache=[];
+async function loadProductsAdmin(){
+  try{
+    prodsCache=await api('/products');
+    $('#prodList').innerHTML=prodsCache.map(p=>`
+      <div class="card">
+        <h3>${esc(p.name)} <span class="tag t-done" style="margin-left:8px;">${Number(p.price).toLocaleString('vi-VN')}đ</span></h3>
+        <div class="form-grid">
+          <div><label for="pr-name-${p.id}">Tên gói</label><input id="pr-name-${p.id}" value="${esc(p.name)}"></div>
+          <div><label for="pr-price-${p.id}">Giá (VND)</label><input id="pr-price-${p.id}" type="number" min="0" value="${p.price}"></div>
+          <div><label for="pr-unit-${p.id}">Đơn vị giá</label><input id="pr-unit-${p.id}" value="${esc(p.unit_label)}" placeholder="/quả"></div>
+          <div><label for="pr-badge-${p.id}">Nhãn nổi bật</label><input id="pr-badge-${p.id}" value="${esc(p.badge)}"></div>
+          <div class="full"><label for="pr-desc-${p.id}">Mô tả</label><textarea id="pr-desc-${p.id}" rows="2">${esc(p.description)}</textarea></div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="saveProduct(${p.id})">Lưu sản phẩm</button>
+      </div>`).join('');
+  }catch(e){ toast(e.message); }
+}
+window.saveProduct=async(id)=>{
+  try{
+    await apiPut('/products/'+id,{
+      name:$('#pr-name-'+id).value, price:$('#pr-price-'+id).value,
+      unitLabel:$('#pr-unit-'+id).value, description:$('#pr-desc-'+id).value, badge:$('#pr-badge-'+id).value,
+    });
+    toast('Đã lưu — bảng giá trên website đã cập nhật.'); loadProductsAdmin();
+  }catch(e){ toast(e.message); }
+};
+
+/* ================= CÀI ĐẶT ================= */
+async function loadSettingsAdmin(){
+  try{
+    const rows=await api('/settings');
+    const map={}; rows.forEach(r=>map[r.key]=r.value);
+    $('#sEmail').value=map.contact_email||'';
+    $('#sPhone').value=map.contact_phone||'';
+    $('#sAddress').value=map.contact_address||'';
+    $('#sTiktok').value=map.tiktok_url||'';
+    $('#sInsta').value=map.instagram_url||'';
+    $('#sFb').value=map.facebook_url||'';
+  }catch(e){ toast(e.message); }
+}
+$('#settingsForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const r=await apiPut('/settings',{
+      contact_email:$('#sEmail').value, contact_phone:$('#sPhone').value, contact_address:$('#sAddress').value,
+      tiktok_url:$('#sTiktok').value, instagram_url:$('#sInsta').value, facebook_url:$('#sFb').value,
+    });
+    toast(r.message||'Đã lưu cài đặt.');
+  }catch(e){ toast(e.message); }
+});
+
+/* ================= MẬT KHẨU ================= */
+$('#passForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const r=await apiPost('/change-password',{currentPassword:$('#pCur').value,newPassword:$('#pNew').value});
+    toast(r.message||'Đã đổi mật khẩu.');
+    $('#pCur').value='';$('#pNew').value='';
+  }catch(e){ toast(e.message); }
+});
+
+checkLogin();
+</script>
+</body>
+</html>

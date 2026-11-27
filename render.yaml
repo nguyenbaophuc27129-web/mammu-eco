@@ -1,0 +1,15 @@
+# Render Blueprint — MẦM MÙ Eco Blind Egg
+# Deploy: push repo lên GitHub → Render → New → Blueprint → chọn repo này
+services:
+  - type: web
+    name: mammu-eco
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"          # cần >= 22.5 cho node:sqlite
+      - key: SESSION_SECRET
+        generateValue: true  # Render tự sinh secret ngẫu nhiên

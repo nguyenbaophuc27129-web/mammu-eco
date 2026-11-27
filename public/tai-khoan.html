@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tài khoản của bạn | MẦM MÙ Eco Blind Egg</title>
+<meta name="description" content="Đăng nhập hoặc tạo tài khoản Mầm Mù để gửi bài ước nguyện, yêu cầu bảo hành Mầm Xanh và theo dõi trạng thái xử lý của bạn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F1;
+  --cream-2:#F3EFE3;
+  --ink:#21402E;
+  --ink-soft:#516A58;
+  --green:#3E9B6C;
+  --green-deep:#1F6B4A;
+  --green-dark:#153F2C;
+  --mint:#C9EDD8;
+  --mint-soft:#E4F6EB;
+  --peach:#FFE1CB;
+  --lav:#E5DAF8;
+  --pink:#FFD3DD;
+  --sun:#FFEFB0;
+  --sky:#CDE9F7;
+  --gold:#E8B84B;
+  --radius:24px;
+  --shadow:0 18px 45px -18px rgba(21,63,44,.25);
+  --shadow-sm:0 8px 24px -12px rgba(21,63,44,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.7;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Baloo 2',cursive;font-weight:700;line-height:1.15;}
+a{color:inherit;text-decoration:none;}
+svg{max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input,textarea,select{font-family:inherit;font-size:.95rem;color:var(--ink);}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(251,248,241,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(33,64,46,.08);}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:14px 28px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:1.3rem;letter-spacing:.5px;}
+.brand .egg-logo{width:38px;height:38px;transition:.4s;}
+.brand:hover .egg-logo{transform:rotate(-8deg);}
+.brand small{display:block;font-family:'Be Vietnam Pro';font-weight:600;font-size:.6rem;letter-spacing:2.5px;color:var(--green);text-transform:uppercase;line-height:1;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-links a{font-weight:600;font-size:.92rem;color:var(--ink-soft);padding:8px 14px;border-radius:99px;transition:.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--green-deep);background:var(--mint-soft);}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem;padding:12px 24px;border-radius:99px;transition:.25s;white-space:nowrap;}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 22px -10px rgba(62,155,108,.65);}
+.btn-primary:hover{background:var(--green-deep);transform:translateY(-2px);}
+.btn-ghost{background:var(--mint-soft);color:var(--green-deep);}
+.btn-ghost:hover{background:var(--mint);}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--mint-soft);align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+
+.page-hero{padding:150px 0 60px;background:linear-gradient(170deg,var(--lav),var(--cream) 75%);text-align:center;}
+.breadcrumb{font-size:.82rem;font-weight:700;color:var(--green-deep);display:inline-flex;gap:8px;align-items:center;background:#fff;padding:8px 18px;border-radius:99px;box-shadow:var(--shadow-sm);margin-bottom:20px;}
+.page-hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;}
+.page-hero h1 .accent{color:var(--green);}
+.page-hero p{color:var(--ink-soft);max-width:560px;margin:14px auto 0;font-size:1.05rem;}
+
+section{padding:60px 0 80px;}
+.center{text-align:center;}
+
+/* ---------- Account layout ---------- */
+.acc-wrap{max-width:860px;margin:0 auto;}
+.acc-card{background:#fff;border-radius:28px;padding:38px 36px;box-shadow:var(--shadow);margin-top:36px;}
+.acc-card h2{font-size:1.45rem;margin-bottom:6px;}
+.acc-card .sub{font-size:.9rem;color:var(--ink-soft);margin-bottom:22px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.5px;margin-bottom:7px;color:var(--green-deep);}
+.field input,.field select{width:100%;border:2px solid rgba(33,64,46,.12);border-radius:14px;padding:13px 15px;background:var(--cream);transition:.2s;outline:none;}
+.field input:focus,.field select:focus{border-color:var(--green);background:#fff;}
+.submit-btn{width:100%;background:var(--green);color:#fff;font-weight:800;font-size:1rem;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:.25s;box-shadow:0 12px 26px -12px rgba(62,155,108,.7);}
+.submit-btn:hover{background:var(--green-deep);transform:translateY(-2px);}
+.submit-btn:disabled{opacity:.6;cursor:wait;}
+.err-box{display:none;margin-top:12px;font-size:.85rem;font-weight:600;color:#D95D78;background:#FFF0F4;border-radius:12px;padding:10px 14px;}
+.ok-box{display:none;text-align:center;padding:36px 10px;animation:pop .5s;}
+.ok-box.show{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.ok-box .ok-ico{width:90px;height:90px;margin:0 auto 18px;border-radius:50%;background:var(--mint-soft);display:flex;align-items:center;justify-content:center;animation:bob 3s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.ok-box .ok-ico svg{width:44px;height:44px;}
+
+/* tabs đăng nhập / đăng ký */
+.auth-tabs{display:flex;gap:8px;background:var(--cream-2);border-radius:99px;padding:6px;margin-bottom:26px;}
+.auth-tabs button{flex:1;font-weight:800;font-size:.95rem;color:var(--ink-soft);padding:12px;border-radius:99px;transition:.25s;}
+.auth-tabs button.active{background:var(--green);color:#fff;box-shadow:0 8px 18px -8px rgba(62,155,108,.6);}
+.auth-panel{display:none;}
+.auth-panel.active{display:block;}
+.auth-switch{margin-top:18px;text-align:center;font-size:.86rem;color:var(--ink-soft);}
+.auth-switch button{color:var(--green-deep);font-weight:800;}
+
+/* header tài khoản đã đăng nhập */
+.acc-head{background:linear-gradient(140deg,var(--green-deep),var(--green-dark));color:#fff;border-radius:28px;padding:34px 36px;margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow);}
+.acc-head .acc-avatar{flex:none;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:1.7rem;}
+.acc-head h2{color:#fff;font-size:1.5rem;}
+.acc-head p{color:#C4E0CF;font-size:.9rem;}
+.acc-head .spacer{flex:1;}
+
+/* các khối "của tôi" */
+.my-grid{display:flex;flex-direction:column;gap:22px;margin-top:26px;}
+.my-card{background:#fff;border-radius:24px;box-shadow:var(--shadow-sm);padding:26px 28px;}
+.my-card h3{font-size:1.15rem;margin-bottom:4px;}
+.my-card .mc-sub{font-size:.84rem;color:var(--ink-soft);margin-bottom:16px;}
+.tbl-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.86rem;}
+th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft);padding:8px 10px;border-bottom:2px solid var(--cream-2);white-space:nowrap;}
+td{padding:11px 10px;border-bottom:1px solid var(--cream-2);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+.empty-line{color:var(--ink-soft);font-size:.88rem;text-align:center;padding:16px 6px;}
+.chip{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.5px;padding:4px 12px;border-radius:99px;text-transform:uppercase;white-space:nowrap;}
+.chip-warn{background:var(--sun);color:#A8842A;}
+.chip-ok{background:var(--mint);color:var(--green-deep);}
+.chip-bad{background:var(--pink);color:#D95D78;}
+.chip-neutral{background:#EEE9E4;color:#8B8073;}
+.note-cell{max-width:260px;white-space:pre-wrap;word-break:break-word;color:var(--ink-soft);font-size:.82rem;}
+.msg-cell{max-width:280px;white-space:pre-wrap;word-break:break-word;color:var(--ink-soft);}
+
+footer{background:var(--green-dark);color:#B9D8C4;padding:64px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.foot-brand .brand{color:#fff;margin-bottom:14px;}
+.foot-brand p{font-size:.9rem;max-width:300px;}
+.foot-col h4{color:#fff;font-size:1rem;margin-bottom:16px;}
+.foot-col a{display:block;font-size:.9rem;padding:5px 0;transition:.2s;}
+.foot-col a:hover{color:#fff;transform:translateX(4px);}
+.socials{display:flex;gap:10px;margin-top:18px;}
+.socials a{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.25s;}
+.socials a:hover{background:var(--green);transform:translateY(-3px);}
+.socials svg{width:18px;height:18px;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;}
+
+@media(max-width:640px){
+  .nav-links{position:fixed;inset:64px 16px auto;background:#fff;border-radius:20px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;padding:14px;display:none;z-index:800;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:13px 18px;}
+  .burger{display:flex;}
+  .nav>.btn{display:none;}
+  .page-hero{padding-top:120px;}
+  .acc-card,.acc-head{padding:28px 22px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <svg class="egg-logo" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#C89B6A"/>
+        <path d="M24 4C33 4 41 17 41 28C41 30 40.6 32 39.9 33.9L8.1 33.9C7.4 32 7 30 7 28C7 17 15 4 24 4Z" fill="#DDB88C"/>
+        <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+        <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+        <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+        <ellipse cx="24" cy="35" rx="11" ry="6" fill="#7A5230"/>
+      </svg>
+      <span>MẦM MÙ<small>Eco Blind Egg</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Trang chủ</a>
+      <a href="san-pham.html">Bộ sưu tập</a>
+      <a href="tram-tham-tu.html">Trạm Thám Tử</a>
+      <a href="doi-ngu.html">Đội ngũ</a>
+      <a href="lien-he.html">Liên hệ</a>
+      <a href="tai-khoan.html" class="active" data-mm-account>Đăng nhập</a>
+    </div>
+    <a class="btn btn-primary" href="tram-tham-tu.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+      Trạm Thám Tử
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="breadcrumb"><a href="index.html">Trang chủ</a> / Tài khoản</span>
+    <h1>Góc nhỏ <span class="accent">của riêng bạn</span></h1>
+    <p>Đăng nhập để gửi ước nguyện lên Khu vườn chung, yêu cầu bảo hành Mầm Xanh và theo dõi trạng thái xử lý mọi lúc.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap acc-wrap">
+
+    <!-- ============ CHƯA ĐĂNG NHẬP ============ -->
+    <div id="authView" style="display:none;">
+      <div class="acc-card">
+        <div class="auth-tabs">
+          <button type="button" id="tabLogin" class="active">Đăng nhập</button>
+          <button type="button" id="tabRegister">Đăng ký</button>
+        </div>
+
+        <!-- Đăng nhập -->
+        <form id="loginForm" class="auth-panel active">
+          <div class="field">
+            <label for="lEmail">Email</label>
+            <input id="lEmail" type="email" placeholder="ban@email.com" autocomplete="email" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="lPass">Mật khẩu</label>
+            <input id="lPass" type="password" placeholder="Mật khẩu của bạn" autocomplete="current-password" required>
+          </div>
+          <button class="submit-btn" type="submit" id="lSubmit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+            Đăng nhập
+          </button>
+          <p id="lError" class="err-box"></p>
+          <p class="auth-switch">Chưa có tài khoản? <button type="button" data-tab="register">Đăng ký ngay — mất 30 giây</button></p>
+        </form>
+
+        <!-- Đăng ký -->
+        <form id="registerForm" class="auth-panel">
+          <div class="field">
+            <label for="rName">Tên hiển thị</label>
+            <input id="rName" type="text" placeholder="Ví dụ: Minh Anh 12A1" autocomplete="name" required maxlength="50">
+          </div>
+          <div class="field">
+            <label for="rEmail">Email</label>
+            <input id="rEmail" type="email" placeholder="ban@email.com" autocomplete="email" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="rPass">Mật khẩu (tối thiểu 8 ký tự)</label>
+            <input id="rPass" type="password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" required minlength="8" maxlength="72">
+          </div>
+          <button class="submit-btn" type="submit" id="rSubmit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Tạo tài khoản
+          </button>
+          <p id="rError" class="err-box"></p>
+          <p class="auth-switch">Đã có tài khoản? <button type="button" data-tab="login">Đăng nhập tại đây</button></p>
+        </form>
+
+        <div class="ok-box" id="registerOk">
+          <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9B6C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h2>Tài khoản đã nảy mầm! 🌱</h2>
+          <p style="color:var(--ink-soft);font-size:.92rem;max-width:360px;margin:8px auto 20px;">Chào mừng bạn đến với khu vườn Mầm Mù — bấm bên dưới để xem góc của riêng bạn.</p>
+          <button class="btn btn-primary" type="button" id="goAccount">Vào trang tài khoản</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ĐÃ ĐĂNG NHẬP ============ -->
+    <div id="userView" style="display:none;">
+      <div class="acc-head">
+        <div class="acc-avatar" id="accAvatar">🌱</div>
+        <div>
+          <h2>Chào bạn, <span id="accName">…</span>!</h2>
+          <p id="accEmail">…</p>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="logoutBtn" style="background:rgba(255,255,255,.12);color:#fff;">Đăng xuất</button>
+      </div>
+
+      <div class="my-grid">
+        <div class="my-card">
+          <h3>🌿 Bài ước nguyện của tôi</h3>
+          <p class="mc-sub">Bài mới gửi sẽ ở trạng thái "Chờ duyệt" — khi Ban vận hành duyệt, bài sẽ hiện trên Khu vườn chung.</p>
+          <div class="tbl-scroll" id="myGarden"><div class="empty-line">Đang tải…</div></div>
+        </div>
+
+        <div class="my-card">
+          <h3>🛡️ Yêu cầu bảo hành của tôi</h3>
+          <p class="mc-sub">Theo dõi tiến trình Bảo hành Mầm Xanh 1 đổi 1 — kèm ghi chú phản hồi của đội Mầm Mù.</p>
+          <div class="tbl-scroll" id="myWarranties"><div class="empty-line">Đang tải…</div></div>
+        </div>
+
+        <div class="my-card">
+          <h3>📩 Đơn liên hệ của tôi</h3>
+          <p class="mc-sub">Các yêu cầu bạn gửi từ trang Liên hệ — đặt hàng, ký gửi, hợp tác.</p>
+          <div class="tbl-scroll" id="myInquiries"><div class="empty-line">Đang tải…</div></div>
+        </div>
+
+        <div class="my-card">
+          <h3>🔑 Đổi mật khẩu</h3>
+          <p class="mc-sub">Nên dùng mật khẩu khó đoán — khác với mật khẩu email của bạn.</p>
+          <form id="passForm">
+            <div class="field">
+              <label for="pCur">Mật khẩu hiện tại</label>
+              <input id="pCur" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="pNew">Mật khẩu mới (tối thiểu 8 ký tự)</label>
+              <input id="pNew" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+            </div>
+            <button class="submit-btn" type="submit" id="pSubmit" style="box-shadow:none;">Đổi mật khẩu</button>
+            <p id="pError" class="err-box"></p>
+            <p id="pOk" style="display:none;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--green-deep);background:var(--mint-soft);border-radius:12px;padding:10px 14px;">Đã đổi mật khẩu.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="egg-logo" viewBox="0 0 48 48" fill="none" width="38" height="38">
+            <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#DDB88C"/>
+            <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+            <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+            <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+          </svg>
+          <span>MẦM MÙ<small style="color:#7FCB9E;">Eco Blind Egg</small></span>
+        </a>
+        <p>Dự án khởi nghiệp học sinh — trứng mù Zero-Waste đầu tiên cho Gen Z Việt Nam. Đập hộp bất ngờ, ươm mầm cảm xúc.</p>
+        <div class="socials">
+          <a href="https://www.tiktok.com/@MamMu.Eco" data-mm-social="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#B9D8C4"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.9v3.2c-1.6 0-3-.5-4-1.3v6.4c0 3.6-2.6 5.8-5.7 5.8-3 0-5.3-2.3-5.3-5.2 0-3 2.4-5.3 5.6-5.2v3.3c-1.4-.2-2.5.8-2.5 2 0 1.1.9 2 2.1 2 1.3 0 2.3-1 2.3-2.5V3h3.5z"/></svg></a>
+          <a href="https://www.instagram.com/MamMu.Eco" data-mm-social="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#B9D8C4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#B9D8C4" stroke="none"/></svg></a>
+          <a href="#" data-mm-social="facebook" data-mm-fallback="" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#B9D8C4"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.7-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.5.3-.7.5-.7z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Khám phá</h4>
+        <a href="san-pham.html">Bộ sưu tập Season 1</a>
+        <a href="tram-tham-tu.html">Trạm Thám Tử</a>
+        <a href="index.html#cach-choi">Cách chơi</a>
+        <a href="index.html#tai-chinh">Mô hình tài chính</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dự án</h4>
+        <a href="doi-ngu.html">Đội ngũ</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a href="tai-khoan.html">Tài khoản</a>
+        <a href="index.html#van-de">Câu chuyện</a>
+      </div>
+      <div class="foot-col">
+        <h4>Cam kết</h4>
+        <a href="tram-tham-tu.html">Bảo hành mầm xanh 1 đổi 1</a>
+        <a href="index.html#giai-pham">100% Zero-Waste</a>
+        <a href="index.html#cach-choi">Hạt giống tỷ lệ nảy mầm 90%+</a>
+        <a href="lien-he.html">Đối tác Xanh: quán cà phê địa phương</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mầm Mù — Eco Blind Egg. Dự án khởi nghiệp học sinh.</span>
+      <span>@MamMu.Eco trên TikTok &amp; Instagram</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+<script>
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+const esc=MM.esc;
+const timeAgo=MM.timeAgo;
+const GARDEN_STATUS={pending:['Chờ duyệt','chip-warn'],approved:['Đã duyệt','chip-ok'],rejected:['Bị ẩn','chip-bad']};
+const WAR_STATUS={new:['Mới','chip-warn'],processing:['Đang xử lý','chip-warn'],replaced:['Đã gửi nang mới','chip-ok'],rejected:['Từ chối','chip-bad']};
+const INQ_STATUS={new:['Mới','chip-warn'],processing:['Đang xử lý','chip-warn'],done:['Hoàn tất','chip-ok'],spam:['Spam','chip-neutral']};
+const INQ_TYPE={b2c:'Đặt hàng lẻ',wholesale:'Đặt sỉ B2B',consignment:'Ký gửi',partner:'Đối tác Xanh',other:'Khác'};
+const chip=(st,map)=>{const [label,cls]=map[st]||[esc(st),'chip-neutral'];return `<span class="chip ${cls}">${label}</span>`;};
+
+/* ---------- Tabs ---------- */
+function showTab(which){
+  document.getElementById('tabLogin').classList.toggle('active',which==='login');
+  document.getElementById('tabRegister').classList.toggle('active',which==='register');
+  document.getElementById('loginForm').classList.toggle('active',which==='login');
+  document.getElementById('registerForm').classList.toggle('active',which==='register');
+}
+document.getElementById('tabLogin').addEventListener('click',()=>showTab('login'));
+document.getElementById('tabRegister').addEventListener('click',()=>showTab('register'));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ---------- Đăng nhập ---------- */
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errBox=document.getElementById('lError');
+  errBox.style.display='none';
+  const btn=document.getElementById('lSubmit');
+  btn.disabled=true;btn.style.opacity=.6;
+  try{
+    await MM.apiPost('/auth/login',{email:document.getElementById('lEmail').value,password:document.getElementById('lPass').value});
+    await enterAccount();
+  }catch(err){
+    errBox.textContent=err.message;
+    errBox.style.display='block';
+  }finally{
+    btn.disabled=false;btn.style.opacity=1;
+  }
+});
+
+/* ---------- Đăng ký ---------- */
+document.getElementById('registerForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errBox=document.getElementById('rError');
+  errBox.style.display='none';
+  const btn=document.getElementById('rSubmit');
+  btn.disabled=true;btn.style.opacity=.6;
+  try{
+    await MM.apiPost('/auth/register',{
+      displayName:document.getElementById('rName').value,
+      email:document.getElementById('rEmail').value,
+      password:document.getElementById('rPass').value,
+    });
+    document.getElementById('registerForm').style.display='none';
+    document.querySelector('.auth-tabs').style.display='none';
+    document.getElementById('registerOk').classList.add('show');
+  }catch(err){
+    errBox.textContent=err.message;
+    errBox.style.display='block';
+  }finally{
+    btn.disabled=false;btn.style.opacity=1;
+  }
+});
+document.getElementById('goAccount').addEventListener('click',()=>enterAccount());
+
+/* ---------- Đổi mật khẩu ---------- */
+document.getElementById('passForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errBox=document.getElementById('pError');
+  errBox.style.display='none';
+  document.getElementById('pOk').style.display='none';
+  const btn=document.getElementById('pSubmit');
+  btn.disabled=true;btn.style.opacity=.6;
+  try{
+    await MM.apiPost('/auth/change-password',{
+      currentPassword:document.getElementById('pCur').value,
+      newPassword:document.getElementById('pNew').value,
+    });
+    document.getElementById('pOk').style.display='block';
+    document.getElementById('pCur').value='';
+    document.getElementById('pNew').value='';
+  }catch(err){
+    errBox.textContent=err.message;
+    errBox.style.display='block';
+  }finally{
+    btn.disabled=false;btn.style.opacity=1;
+  }
+});
+
+/* ---------- Đăng xuất ---------- */
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  await MM.apiPost('/auth/logout').catch(()=>{});
+  location.reload();
+});
+
+/* ---------- Hiển thị "của tôi" ---------- */
+function emptyLine(msg){ return '<div class="empty-line">'+msg+'</div>'; }
+
+async function loadMyGarden(){
+  const el=document.getElementById('myGarden');
+  try{
+    const rows=await MM.api('/me/garden');
+    if(!rows.length){ el.innerHTML=emptyLine('Bạn chưa gieo bài ước nguyện nào — ghé Khu vườn chung trên Trạm Thám Tử nhé!'); return; }
+    el.innerHTML='<table><tr><th>Thời gian</th><th>Ước nguyện</th><th>Đại sứ</th><th>Trạng thái</th></tr>'+
+      rows.map(r=>`<tr>
+        <td style="white-space:nowrap;color:var(--ink-soft);">${esc(timeAgo(r.createdAt))}</td>
+        <td class="msg-cell"><b>${esc(r.wish)}</b></td>
+        <td>${esc(r.characterName||'—')}</td>
+        <td>${chip(r.status,GARDEN_STATUS)}</td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ el.innerHTML=emptyLine('Chưa tải được ('+esc(e.message)+').'); }
+}
+
+async function loadMyWarranties(){
+  const el=document.getElementById('myWarranties');
+  try{
+    const rows=await MM.api('/me/warranties');
+    if(!rows.length){ el.innerHTML=emptyLine('Chưa có yêu cầu bảo hành nào.'); return; }
+    el.innerHTML='<table><tr><th>Thời gian</th><th>Ngày gieo</th><th>Mô tả</th><th>Ghi chú của Mầm Mù</th><th>Trạng thái</th></tr>'+
+      rows.map(r=>`<tr>
+        <td style="white-space:nowrap;color:var(--ink-soft);">${esc(timeAgo(r.createdAt))}</td>
+        <td>${esc(r.plantedDate||'—')}</td>
+        <td class="msg-cell">${esc(r.description)}</td>
+        <td class="note-cell">${r.adminNote?esc(r.adminNote):'—'}</td>
+        <td>${chip(r.status,WAR_STATUS)}</td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ el.innerHTML=emptyLine('Chưa tải được ('+esc(e.message)+').'); }
+}
+
+async function loadMyInquiries(){
+  const el=document.getElementById('myInquiries');
+  try{
+    const rows=await MM.api('/me/inquiries');
+    if(!rows.length){ el.innerHTML=emptyLine('Chưa có đơn liên hệ nào.'); return; }
+    el.innerHTML='<table><tr><th>Thời gian</th><th>Loại</th><th>Liên hệ</th><th>Trạng thái</th></tr>'+
+      rows.map(r=>`<tr>
+        <td style="white-space:nowrap;color:var(--ink-soft);">${esc(timeAgo(r.createdAt))}</td>
+        <td><b>${esc(INQ_TYPE[r.type]||r.type)}</b></td>
+        <td>${esc(r.contact)}</td>
+        <td>${chip(r.status,INQ_STATUS)}</td>
+      </tr>`).join('')+'</table>';
+  }catch(e){ el.innerHTML=emptyLine('Chưa tải được ('+esc(e.message)+').'); }
+}
+
+/* ---------- Vào trạng thái đã đăng nhập ---------- */
+async function enterAccount(){
+  const me=await MM.loadAuth();
+  if(!me){ showAuthView(); return; }
+  document.getElementById('authView').style.display='none';
+  document.getElementById('userView').style.display='block';
+  document.getElementById('accName').textContent=me.name;
+  document.getElementById('accEmail').textContent=me.email;
+  document.getElementById('accAvatar').textContent=esc(me.name.trim().charAt(0).toUpperCase()||'🌱');
+  loadMyGarden(); loadMyWarranties(); loadMyInquiries();
+}
+
+function showAuthView(){
+  document.getElementById('userView').style.display='none';
+  document.getElementById('authView').style.display='block';
+}
+
+/* ---------- Khởi động ---------- */
+(async()=>{
+  MM.loadSettings().catch(()=>{});
+  const me=await MM.loadAuth().catch(()=>null);
+  if(me) await enterAccount(); else showAuthView();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Database (Render tự seed lại khi boot — không commit DB)
+data/
+
+# Log
+server.log
+
+# Ảnh upload runtime (mỗi môi trường tự tạo)
+public/uploads/
+
+# OS junk
+Thumbs.db
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "name": "mammu-mvp",
+  "version": "1.0.0",
+  "description": "Mầm Mù — Eco Blind Egg | Website MVP full-stack (Express + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset-db": "node src/reset-db.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^1.4.5-lts.1"
+  }
+}

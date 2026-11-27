@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đội ngũ — Nhỏ tuổi nhưng làm thật | MẦM MÙ Eco Blind Egg</title>
+<meta name="description" content="Gặp gỡ đội ngũ 5 thành viên của Mầm Mù: R&D sản phẩm, Thiết kế & Truyền thông, Công nghệ & Web-App, Tài chính & Bán hàng, Vận hành & Đối tác xanh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F1;
+  --cream-2:#F3EFE3;
+  --ink:#21402E;
+  --ink-soft:#516A58;
+  --green:#3E9B6C;
+  --green-deep:#1F6B4A;
+  --green-dark:#153F2C;
+  --mint:#C9EDD8;
+  --mint-soft:#E4F6EB;
+  --peach:#FFE1CB;
+  --lav:#E5DAF8;
+  --pink:#FFD3DD;
+  --sun:#FFEFB0;
+  --sky:#CDE9F7;
+  --gold:#E8B84B;
+  --radius:24px;
+  --shadow:0 18px 45px -18px rgba(21,63,44,.25);
+  --shadow-sm:0 8px 24px -12px rgba(21,63,44,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.7;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Baloo 2',cursive;font-weight:700;line-height:1.15;}
+a{color:inherit;text-decoration:none;}
+svg{max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(251,248,241,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(33,64,46,.08);}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:14px 28px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:1.3rem;letter-spacing:.5px;}
+.brand .egg-logo{width:38px;height:38px;transition:.4s;}
+.brand:hover .egg-logo{transform:rotate(-8deg);}
+.brand small{display:block;font-family:'Be Vietnam Pro';font-weight:600;font-size:.6rem;letter-spacing:2.5px;color:var(--green);text-transform:uppercase;line-height:1;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-links a{font-weight:600;font-size:.92rem;color:var(--ink-soft);padding:8px 14px;border-radius:99px;transition:.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--green-deep);background:var(--mint-soft);}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem;padding:12px 24px;border-radius:99px;transition:.25s;white-space:nowrap;}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 22px -10px rgba(62,155,108,.65);}
+.btn-primary:hover{background:var(--green-deep);transform:translateY(-2px);}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--mint-soft);align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+
+.page-hero{padding:150px 0 60px;background:linear-gradient(170deg,var(--peach),var(--cream) 75%);text-align:center;}
+.breadcrumb{font-size:.82rem;font-weight:700;color:var(--green-deep);display:inline-flex;gap:8px;align-items:center;background:#fff;padding:8px 18px;border-radius:99px;box-shadow:var(--shadow-sm);margin-bottom:20px;}
+.page-hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;}
+.page-hero h1 .accent{color:var(--green);}
+.page-hero p{color:var(--ink-soft);max-width:560px;margin:14px auto 0;font-size:1.05rem;}
+
+section{padding:80px 0;}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:14px;}
+.sec-tag::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--green);}
+h2.sec-title{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:800;margin-bottom:12px;}
+.sec-sub{color:var(--ink-soft);font-size:1.02rem;max-width:640px;}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+.center .sec-tag::before{display:none;}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.in{opacity:1;transform:none;}
+.mm-loading{grid-column:1/-1;text-align:center;color:var(--ink-soft);font-weight:600;padding:40px 0;background:#fff;border-radius:26px;box-shadow:var(--shadow-sm);}
+
+/* team cards */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px;}
+.member{background:#fff;border-radius:26px;padding:34px 28px;box-shadow:var(--shadow-sm);text-align:center;transition:.35s;position:relative;overflow:hidden;}
+.member:hover{transform:translateY(-10px) rotate(-.5deg);box-shadow:var(--shadow);}
+.member::before{content:"";position:absolute;top:-50px;right:-50px;width:150px;height:150px;border-radius:50%;opacity:.4;transition:.35s;}
+.member:hover::before{transform:scale(1.35);}
+.m1::before{background:var(--mint);}
+.m2::before{background:var(--peach);}
+.m3::before{background:var(--lav);}
+.m4::before{background:var(--sky);}
+.m5::before{background:var(--pink);}
+.m-avatar{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:2rem;color:#fff;position:relative;z-index:2;box-shadow:0 14px 30px -12px rgba(21,63,44,.35);}
+.m1 .m-avatar{background:linear-gradient(140deg,#57B183,#1F6B4A);}
+.m2 .m-avatar{background:linear-gradient(140deg,#FFA45C,#E8762C);}
+.m3 .m-avatar{background:linear-gradient(140deg,#B49BE8,#8A6BC7);}
+.m4 .m-avatar{background:linear-gradient(140deg,#6FB4DE,#4A90BF);}
+.m5 .m-avatar{background:linear-gradient(140deg,#FF8FA6,#D95D78);}
+.member h3{font-size:1.3rem;position:relative;z-index:2;}
+.member .role{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 15px;border-radius:99px;margin:10px 0 14px;position:relative;z-index:2;}
+.m1 .role{background:var(--mint-soft);color:var(--green-deep);}
+.m2 .role{background:var(--peach);color:#C4702E;}
+.m3 .role{background:var(--lav);color:#8A6BC7;}
+.m4 .role{background:var(--sky);color:#4A90BF;}
+.m5 .role{background:var(--pink);color:#D95D78;}
+.member p{font-size:.9rem;color:var(--ink-soft);position:relative;z-index:2;}
+.member .name-slot{margin-top:14px;font-size:.82rem;font-weight:700;color:var(--green-deep);background:var(--cream-2);border-radius:12px;padding:8px 14px;position:relative;z-index:2;}
+
+/* experiment strip */
+.exp{background:var(--cream-2);}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;}
+.exp-card{background:#fff;border-radius:22px;padding:30px 26px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:.3s;}
+.exp-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.exp-card .verdict{position:absolute;top:18px;right:18px;font-size:.64rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:99px;}
+.exp-card.fail .verdict{background:var(--pink);color:#D95D78;}
+.exp-card.mid .verdict{background:var(--sun);color:#A8842A;}
+.exp-card.win .verdict{background:var(--mint);color:var(--green-deep);}
+.exp-card .e-num{font-family:'Baloo 2';font-weight:800;font-size:.85rem;color:var(--ink-soft);letter-spacing:1px;text-transform:uppercase;}
+.exp-card h3{font-size:1.15rem;margin:8px 0;}
+.exp-card p{font-size:.9rem;color:var(--ink-soft);}
+.exp-card.win{border:2.5px solid var(--green);}
+
+/* roadmap */
+.road-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:50px;position:relative;}
+.road-item{display:flex;gap:18px;background:#fff;border-radius:20px;padding:24px 26px;box-shadow:var(--shadow-sm);transition:.3s;}
+.road-item:hover{transform:translateX(8px);}
+.road-item .r-month{flex:none;width:64px;height:64px;border-radius:18px;background:var(--mint-soft);color:var(--green-deep);font-family:'Baloo 2';font-weight:800;font-size:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;}
+.road-item .r-month small{font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.road-item h3{font-size:1.05rem;margin-bottom:5px;}
+.road-item p{font-size:.87rem;color:var(--ink-soft);}
+
+/* values strip */
+.values{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:44px;}
+.value-chip{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:12px 24px 12px 14px;box-shadow:var(--shadow-sm);font-weight:700;font-size:.92rem;}
+.value-chip .vico{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.value-chip .vico svg{width:18px;height:18px;}
+
+/* final cta */
+.final{background:linear-gradient(140deg,var(--green-deep),var(--green-dark));color:#fff;text-align:center;padding:90px 0;position:relative;overflow:hidden;}
+.final::before{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.4;width:340px;height:340px;background:var(--gold);top:-120px;right:-80px;}
+.final h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:14px;position:relative;z-index:2;}
+.final p{color:#C4E0CF;max-width:540px;margin:0 auto 32px;position:relative;z-index:2;}
+
+footer{background:var(--green-dark);color:#B9D8C4;padding:64px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.foot-brand .brand{color:#fff;margin-bottom:14px;}
+.foot-brand p{font-size:.9rem;max-width:300px;}
+.foot-col h4{color:#fff;font-size:1rem;margin-bottom:16px;}
+.foot-col a{display:block;font-size:.9rem;padding:5px 0;transition:.2s;}
+.foot-col a:hover{color:#fff;transform:translateX(4px);}
+.socials{display:flex;gap:10px;margin-top:18px;}
+.socials a{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.25s;}
+.socials a:hover{background:var(--green);transform:translateY(-3px);}
+.socials svg{width:18px;height:18px;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;}
+
+@media(max-width:980px){
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .exp-grid{grid-template-columns:1fr;}
+  .road-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links{position:fixed;inset:64px 16px auto;background:#fff;border-radius:20px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;padding:14px;display:none;z-index:800;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:13px 18px;}
+  .burger{display:flex;}
+  .nav>.btn{display:none;}
+  .team-grid{grid-template-columns:1fr;}
+  .page-hero{padding-top:120px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <svg class="egg-logo" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#C89B6A"/>
+        <path d="M24 4C33 4 41 17 41 28C41 30 40.6 32 39.9 33.9L8.1 33.9C7.4 32 7 30 7 28C7 17 15 4 24 4Z" fill="#DDB88C"/>
+        <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+        <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+        <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+        <ellipse cx="24" cy="35" rx="11" ry="6" fill="#7A5230"/>
+      </svg>
+      <span>MẦM MÙ<small>Eco Blind Egg</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Trang chủ</a>
+      <a href="san-pham.html">Bộ sưu tập</a>
+      <a href="tram-tham-tu.html">Trạm Thám Tử</a>
+      <a href="doi-ngu.html" class="active">Đội ngũ</a>
+      <a href="lien-he.html">Liên hệ</a>
+      <a href="tai-khoan.html" data-mm-account>Đăng nhập</a>
+    </div>
+    <a class="btn btn-primary" href="lien-he.html">Liên hệ</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="breadcrumb"><a href="index.html">Trang chủ</a> / Đội ngũ</span>
+    <h1>Nhỏ tuổi nhưng <span class="accent">làm thật</span></h1>
+    <p>Năm thành viên góp vốn 600.000đ/người, tự tay ép khuôn vỏ trứng đầu tiên — và làm cả website này bằng chính năng lực của mình.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="sec-tag">Thành viên</span>
+      <h2 class="sec-title">5 vai trò — 1 khu vườn</h2>
+      <p class="sec-sub">Mỗi thành viên giữ một vai trò rõ ràng, kết hợp đam mê Sinh học, Thiết kế, Công nghệ và Kinh doanh.</p>
+    </div>
+    <div class="team-grid" id="teamGrid">
+      <div class="mm-loading">Đang nạp danh sách đội ngũ…</div>
+      <div class="member reveal" style="background:var(--green-dark);color:#EAF6EE;display:flex;flex-direction:column;justify-content:center;">
+        <h3 style="color:#fff;">Và cả lớp — cả trường!</h3>
+        <p style="color:#B9D8C4;">Mỗi khách hàng mua trứng đều trở thành một "Trồng cây viên" của khu vườn chung. Khu Vườn Tâm Trí lớn lên nhờ tất cả mọi người.</p>
+        <a href="tram-tham-tu.html" class="btn" style="background:var(--gold);color:#153F2C;margin-top:18px;justify-content:center;">Gia nhập khu vườn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="sec-tag">Nghiên cứu thực nghiệm</span>
+      <h2 class="sec-title">Chúng em không chỉ nói ý tưởng trên giấy</h2>
+      <p class="sec-sub">Ba phiên bản vỏ trứng — thất bại, cải tiến và hoàn thiện — đều được nhóm tự tay làm và sẽ mang cả 3 mẫu lên bàn giám khảo.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card fail reveal">
+        <span class="verdict">Thất bại</span>
+        <div class="e-num">Mẫu thử số 1</div>
+        <h3>100% bã cà phê</h3>
+        <p>Bã cà phê không có sợi liên kết — khi khô vỏ tự nứt vỡ, không giữ nổi hình dáng quả trứng.</p>
+      </div>
+      <div class="exp-card mid reveal">
+        <span class="verdict">Chưa tối ưu</span>
+        <div class="e-num">Mẫu thử số 2</div>
+        <h3>100% giấy tái chế</h3>
+        <p>Cứng cáp hơn nhưng thiếu dinh dưỡng cho mầm cây và bị thấm nước khi tưới liên tục.</p>
+      </div>
+      <div class="exp-card win reveal">
+        <span class="verdict">Hoàn thiện</span>
+        <div class="e-num">Mẫu thử số 3</div>
+        <h3>60% giấy + 40% bã cà phê + sáp ong</h3>
+        <p>Cứng như gỗ, thơm mùi cà phê, giữ nước 14 ngày liên tục. Tỷ lệ nảy mầm thực nghiệm trên 90% sau 4 ngày.</p>
+      </div>
+    </div>
+    <div class="values reveal">
+      <div class="value-chip">
+        <span class="vico" style="background:var(--mint);"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        Tỷ lệ nảy mầm 90%+ sau 4 ngày
+      </div>
+      <div class="value-chip">
+        <span class="vico" style="background:var(--sun);"><svg viewBox="0 0 24 24" fill="none" stroke="#A8842A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        Vỏ giữ nước 14 ngày liên tục
+      </div>
+      <div class="value-chip">
+        <span class="vico" style="background:var(--lav);"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6BC7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-8a1 1 0 00-1-1H4a1 1 0 00-1 1v8M1 21h22M7 8l5-5 5 5"/></svg></span>
+        30–50 bạn thử nghiệm thực tế
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="sec-tag">Lộ trình 6 tháng</span>
+      <h2 class="sec-title">Mục tiêu tiếp theo</h2>
+    </div>
+    <div class="road-grid">
+      <div class="road-item reveal">
+        <div class="r-month"><small>Tháng</small>1</div>
+        <div><h3>Thử nghiệm tại trường</h3><p>Bán lẻ 120 quả đầu tiên, thu phản hồi thật từ 30–50 bạn, hoàn thiện quy trình ép khuôn và bao bì.</p></div>
+      </div>
+      <div class="road-item reveal">
+        <div class="r-month"><small>Tháng</small>2</div>
+        <div><h3>Lên sóng TikTok / Instagram</h3><p>200 quả qua kênh online — video unbox, timelapse cây mọc và thử thách chạm cây xấu hổ.</p></div>
+      </div>
+      <div class="road-item reveal">
+        <div class="r-month"><small>Tháng</small>3</div>
+        <div><h3>Cao điểm mùa thi &amp; lễ</h3><p>450 quả — combo "Tam Đa Vượt Vũ Môn", đơn B2B đầu tiên từ CLB và sự kiện trường.</p></div>
+      </div>
+      <div class="road-item reveal">
+        <div class="r-month"><small>Tháng</small>4</div>
+        <div><h3>Mở rộng liên trường</h3><p>Xây điểm bán chéo cùng CLB Truyền thông / Môi trường các trường THPT lân cận.</p></div>
+      </div>
+      <div class="road-item reveal">
+        <div class="r-month"><small>Tháng</small>5</div>
+        <div><h3>Đẩy mạnh đơn B2B</h3><p>250 quả quà tặng xanh in logo cho doanh nghiệp, ngân hàng và trường đại học địa phương.</p></div>
+      </div>
+      <div class="road-item reveal">
+        <div class="r-month"><small>Tháng</small>6</div>
+        <div><h3>Ổn định &amp; ra Season 2</h3><p>750 quả/tháng, ra mắt bộ sưu tập "Trứng Vía Điểm 10" và chuẩn bị mở rộng quy mô sản xuất.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Mỗi quả trứng bán ra là một mầm xanh</h2>
+    <p>Nhỏ tuổi nhưng làm thật — muốn cùng chúng mình gieo mầm? Ghé trang liên hệ hoặc chơi thử Trạm Thám Tử ngay.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;">
+      <a class="btn btn-light" href="lien-he.html">Liên hệ đội ngũ</a>
+      <a class="btn btn-primary" style="background:var(--gold);color:#153F2C;" href="tram-tham-tu.html">Chơi Trạm Thám Tử</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="egg-logo" viewBox="0 0 48 48" fill="none" width="38" height="38">
+            <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#DDB88C"/>
+            <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+            <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+            <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+          </svg>
+          <span>MẦM MÙ<small style="color:#7FCB9E;">Eco Blind Egg</small></span>
+        </a>
+        <p>Dự án khởi nghiệp học sinh — trứng mù Zero-Waste đầu tiên cho Gen Z Việt Nam. Đập hộp bất ngờ, ươm mầm cảm xúc.</p>
+        <div class="socials">
+          <a href="https://www.tiktok.com/@MamMu.Eco" data-mm-social="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#B9D8C4"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.9v3.2c-1.6 0-3-.5-4-1.3v6.4c0 3.6-2.6 5.8-5.7 5.8-3 0-5.3-2.3-5.3-5.2 0-3 2.4-5.3 5.6-5.2v3.3c-1.4-.2-2.5.8-2.5 2 0 1.1.9 2 2.1 2 1.3 0 2.3-1 2.3-2.5V3h3.5z"/></svg></a>
+          <a href="https://www.instagram.com/MamMu.Eco" data-mm-social="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#B9D8C4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#B9D8C4" stroke="none"/></svg></a>
+          <a href="#" data-mm-social="facebook" data-mm-fallback="" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#B9D8C4"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.7-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.5.3-.7.5-.7z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Khám phá</h4>
+        <a href="san-pham.html">Bộ sưu tập Season 1</a>
+        <a href="tram-tham-tu.html">Trạm Thám Tử</a>
+        <a href="index.html#cach-choi">Cách chơi</a>
+        <a href="index.html#tai-chinh">Mô hình tài chính</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dự án</h4>
+        <a href="doi-ngu.html">Đội ngũ</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a href="lien-he.html">Hợp tác B2B</a>
+        <a href="index.html#van-de">Câu chuyện</a>
+      </div>
+      <div class="foot-col">
+        <h4>Cam kết</h4>
+        <a href="tram-tham-tu.html">Bảo hành mầm xanh 1 đổi 1</a>
+        <a href="index.html#giai-pham">100% Zero-Waste</a>
+        <a href="index.html#cach-choi">Hạt giống tỷ lệ nảy mầm 90%+</a>
+        <a href="lien-he.html">Đối tác Xanh: quán cà phê địa phương</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mầm Mù — Eco Blind Egg. Dự án khởi nghiệp học sinh.</span>
+      <span>@MamMu.Eco trên TikTok &amp; Instagram</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+<script>
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+function observeReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));}
+observeReveals();
+
+// ---------- Đội ngũ từ database ----------
+function renderTeam(members){
+  const holder=document.querySelector('.team-grid .mm-loading');
+  const joinCard=document.getElementById('teamGrid').querySelector('.member:last-child');
+  const cards=members.map((m,i)=>{
+    const parts=String(m.roleTitle).split('—').map(s=>s.trim());
+    const shortCode=parts.length>1?parts[0]:(m.roleCode||'');
+    const title=parts.length>1?parts.slice(1).join(' — '):String(m.roleTitle);
+    return `<div class="member m${(i%5)+1} reveal">
+      <div class="m-avatar">${MM.esc(shortCode)}</div>
+      <h3>${MM.esc(title)}</h3>
+      <span class="role">${MM.esc(m.nickname)}</span>
+      <p>${MM.esc(m.description)}</p>
+      <div class="name-slot">${m.memberName?MM.esc(m.memberName):'Đang cập nhật…'}</div>
+    </div>`;
+  }).join('');
+  holder.remove();
+  joinCard.insertAdjacentHTML('beforebegin',cards);
+  observeReveals();
+}
+
+(async()=>{
+  MM.loadSettings().catch(()=>{});
+  MM.loadAuth().catch(()=>{});
+  try{
+    renderTeam(await MM.api('/team'));
+  }catch(e){
+    const h=document.querySelector('.team-grid .mm-loading');
+    if(h) h.textContent='Không tải được dữ liệu đội ngũ ('+e.message+').';
+  }
+})();
+</script>
+</body>
+</html>

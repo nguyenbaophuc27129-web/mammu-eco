@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liên hệ &amp; Hợp tác B2B | MẦM MÙ Eco Blind Egg</title>
+<meta name="description" content="Liên hệ Mầm Mù để đặt hàng trứng mù, hợp tác quà tặng xanh B2B, ký gửi bán hàng hoặc tham gia Khu Vườn Xanh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF8F1;
+  --cream-2:#F3EFE3;
+  --ink:#21402E;
+  --ink-soft:#516A58;
+  --green:#3E9B6C;
+  --green-deep:#1F6B4A;
+  --green-dark:#153F2C;
+  --mint:#C9EDD8;
+  --mint-soft:#E4F6EB;
+  --peach:#FFE1CB;
+  --lav:#E5DAF8;
+  --pink:#FFD3DD;
+  --sun:#FFEFB0;
+  --sky:#CDE9F7;
+  --gold:#E8B84B;
+  --radius:24px;
+  --shadow:0 18px 45px -18px rgba(21,63,44,.25);
+  --shadow-sm:0 8px 24px -12px rgba(21,63,44,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif;line-height:1.7;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Baloo 2',cursive;font-weight:700;line-height:1.15;}
+a{color:inherit;text-decoration:none;}
+svg{max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input,textarea,select{font-family:inherit;font-size:.95rem;color:var(--ink);}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(251,248,241,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(33,64,46,.08);}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:14px 28px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:1.3rem;letter-spacing:.5px;}
+.brand .egg-logo{width:38px;height:38px;transition:.4s;}
+.brand:hover .egg-logo{transform:rotate(-8deg);}
+.brand small{display:block;font-family:'Be Vietnam Pro';font-weight:600;font-size:.6rem;letter-spacing:2.5px;color:var(--green);text-transform:uppercase;line-height:1;}
+.nav-links{display:flex;gap:6px;align-items:center;}
+.nav-links a{font-weight:600;font-size:.92rem;color:var(--ink-soft);padding:8px 14px;border-radius:99px;transition:.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--green-deep);background:var(--mint-soft);}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem;padding:12px 24px;border-radius:99px;transition:.25s;white-space:nowrap;}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 22px -10px rgba(62,155,108,.65);}
+.btn-primary:hover{background:var(--green-deep);transform:translateY(-2px);}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--mint-soft);align-items:center;justify-content:center;flex-direction:column;gap:5px;}
+.burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.3s;}
+
+.page-hero{padding:150px 0 60px;background:linear-gradient(170deg,var(--sky),var(--cream) 75%);text-align:center;}
+.breadcrumb{font-size:.82rem;font-weight:700;color:var(--green-deep);display:inline-flex;gap:8px;align-items:center;background:#fff;padding:8px 18px;border-radius:99px;box-shadow:var(--shadow-sm);margin-bottom:20px;}
+.page-hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:800;}
+.page-hero h1 .accent{color:var(--green);}
+.page-hero p{color:var(--ink-soft);max-width:560px;margin:14px auto 0;font-size:1.05rem;}
+
+section{padding:70px 0;}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:14px;}
+.sec-tag::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--green);}
+h2.sec-title{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:800;margin-bottom:12px;}
+.sec-sub{color:var(--ink-soft);font-size:1.02rem;max-width:640px;}
+.center{text-align:center;}
+.center .sec-sub{margin:0 auto;}
+.center .sec-tag::before{display:none;}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* contact layout */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;margin-top:50px;align-items:start;}
+.info-cards{display:flex;flex-direction:column;gap:18px;}
+.icard{background:#fff;border-radius:22px;padding:24px 26px;box-shadow:var(--shadow-sm);display:flex;gap:16px;align-items:flex-start;transition:.3s;}
+.icard:hover{transform:translateX(6px);}
+.icard .iico{flex:none;width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;}
+.icard .iico svg{width:24px;height:24px;}
+.icard h3{font-size:1.08rem;}
+.icard p{font-size:.88rem;color:var(--ink-soft);}
+.icard b{color:var(--green-deep);}
+.form-panel{background:#fff;border-radius:28px;padding:36px 34px;box-shadow:var(--shadow);}
+.form-panel h2{font-size:1.5rem;margin-bottom:6px;}
+.form-panel .sub{font-size:.9rem;color:var(--ink-soft);margin-bottom:22px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.5px;margin-bottom:7px;color:var(--green-deep);}
+.field input,.field textarea,.field select{width:100%;border:2px solid rgba(33,64,46,.12);border-radius:14px;padding:13px 15px;background:var(--cream);transition:.2s;outline:none;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);background:#fff;}
+.field textarea{min-height:100px;resize:vertical;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.submit-btn{width:100%;background:var(--green);color:#fff;font-weight:800;font-size:1rem;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:.25s;box-shadow:0 12px 26px -12px rgba(62,155,108,.7);}
+.submit-btn:hover{background:var(--green-deep);transform:translateY(-2px);}
+.ok-box{display:none;text-align:center;padding:36px 10px;animation:pop .5s;}
+.ok-box.show{display:block;}
+@keyframes pop{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.ok-box .ok-ico{width:90px;height:90px;margin:0 auto 18px;border-radius:50%;background:var(--mint-soft);display:flex;align-items:center;justify-content:center;animation:bob 3s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.ok-box .ok-ico svg{width:44px;height:44px;}
+
+/* partner types */
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;}
+.pcard{background:#fff;border-radius:22px;padding:32px 28px;box-shadow:var(--shadow-sm);transition:.3s;}
+.pcard:hover{transform:translateY(-8px);box-shadow:var(--shadow);}
+.pcard .pico{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.pcard .pico svg{width:26px;height:26px;}
+.pcard h3{font-size:1.15rem;margin-bottom:8px;}
+.pcard p{font-size:.9rem;color:var(--ink-soft);}
+
+/* FAQ */
+.faq{background:var(--cream-2);}
+.faq-list{max-width:760px;margin:44px auto 0;display:flex;flex-direction:column;gap:14px;}
+.faq-item{background:#fff;border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden;}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:20px 24px;font-weight:700;font-size:1rem;color:var(--ink);transition:.2s;}
+.faq-q:hover{color:var(--green-deep);}
+.faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint-soft);display:flex;align-items:center;justify-content:center;transition:.3s;}
+.faq-q .chev svg{width:16px;height:16px;}
+.faq-item.open .chev{transform:rotate(180deg);background:var(--green);}
+.faq-item.open .chev svg{stroke:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.faq-a p{padding:0 24px 22px;font-size:.92rem;color:var(--ink-soft);}
+
+/* final */
+.final{background:linear-gradient(140deg,var(--green-deep),var(--green-dark));color:#fff;text-align:center;padding:90px 0;position:relative;overflow:hidden;}
+.final::before{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.4;width:340px;height:340px;background:var(--gold);top:-120px;right:-80px;}
+.final h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:14px;position:relative;z-index:2;}
+.final p{color:#C4E0CF;max-width:540px;margin:0 auto 32px;position:relative;z-index:2;}
+
+footer{background:var(--green-dark);color:#B9D8C4;padding:64px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.foot-brand .brand{color:#fff;margin-bottom:14px;}
+.foot-brand p{font-size:.9rem;max-width:300px;}
+.foot-col h4{color:#fff;font-size:1rem;margin-bottom:16px;}
+.foot-col a{display:block;font-size:.9rem;padding:5px 0;transition:.2s;}
+.foot-col a:hover{color:#fff;transform:translateX(4px);}
+.socials{display:flex;gap:10px;margin-top:18px;}
+.socials a{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.25s;}
+.socials a:hover{background:var(--green);transform:translateY(-3px);}
+.socials svg{width:18px;height:18px;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;}
+
+@media(max-width:980px){
+  .contact-grid{grid-template-columns:1fr;}
+  .partners{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .nav-links{position:fixed;inset:64px 16px auto;background:#fff;border-radius:20px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;padding:14px;display:none;z-index:800;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:13px 18px;}
+  .burger{display:flex;}
+  .nav>.btn{display:none;}
+  .field-row{grid-template-columns:1fr;}
+  .page-hero{padding-top:120px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <svg class="egg-logo" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#C89B6A"/>
+        <path d="M24 4C33 4 41 17 41 28C41 30 40.6 32 39.9 33.9L8.1 33.9C7.4 32 7 30 7 28C7 17 15 4 24 4Z" fill="#DDB88C"/>
+        <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+        <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+        <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+        <ellipse cx="24" cy="35" rx="11" ry="6" fill="#7A5230"/>
+      </svg>
+      <span>MẦM MÙ<small>Eco Blind Egg</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Trang chủ</a>
+      <a href="san-pham.html">Bộ sưu tập</a>
+      <a href="tram-tham-tu.html">Trạm Thám Tử</a>
+      <a href="doi-ngu.html">Đội ngũ</a>
+      <a href="lien-he.html" class="active">Liên hệ</a>
+      <a href="tai-khoan.html" data-mm-account>Đăng nhập</a>
+    </div>
+    <a class="btn btn-primary" href="tram-tham-tu.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+      Trạm Thám Tử
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="breadcrumb"><a href="index.html">Trang chủ</a> / Liên hệ</span>
+    <h1>Cho mầm xanh <span class="accent">tiếp tục lớn</span></h1>
+    <p>Đặt hàng lẻ, đơn sỉ quà tặng xanh B2B, ký gửi bán hàng hoặc trở thành Đối tác Xanh cung cấp bã cà phê — chúng mình luôn sẵn sàng lắng nghe.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="sec-tag">Gửi tin nhắn</span>
+      <h2 class="sec-title">Nói với đội Mầm Mù</h2>
+      <p class="sec-sub">Điền form bên phải hoặc kết nối trực tiếp qua các kênh bên trái — phản hồi trong vòng 24 giờ.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info-cards reveal">
+        <div class="icard">
+          <div class="iico" style="background:var(--mint);"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <div><h3>Email dự án</h3><p><b data-mm-setting="email">mammu.eco@gmail.com</b><br>Dành cho hợp tác B2B, báo giá sỉ và hồ sơ tài liệu.</p></div>
+        </div>
+        <div class="icard">
+          <div class="iico" style="background:var(--sky);"><svg viewBox="0 0 24 24" fill="none" stroke="#4A90BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <div><h3>Zalo / Hotline</h3><p><b data-mm-setting="phone">Đang cập nhật…</b><br>Zalo phản hồi nhanh nhất — cập nhật đơn, bảo hành mầm xanh.</p></div>
+        </div>
+        <div class="icard">
+          <div class="iico" style="background:var(--peach);"><svg viewBox="0 0 24 24" fill="none" stroke="#C4702E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-2 8-6 8-11a8 8 0 10-16 0c0 5 4 9 8 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><h3>Gian hàng &amp; ký gửi</h3><p><b data-mm-setting="address">Nhà sách trường &amp; cafe Đối tác Xanh</b><br>Ký gửi lẻ tại nhà sách học đường, tiệm văn phòng phẩm, quán cafe học bài quanh trường.</p></div>
+        </div>
+        <div class="icard">
+          <div class="iico" style="background:var(--lav);"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6BC7" stroke-width="2" stroke-linecap="round"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.9v3.2c-1.6 0-3-.5-4-1.3v6.4c0 3.6-2.6 5.8-5.7 5.8-3 0-5.3-2.3-5.3-5.2 0-3 2.4-5.3 5.6-5.2v3.3c-1.4-.2-2.5.8-2.5 2 0 1.1.9 2 2.1 2 1.3 0 2.3-1 2.3-2.5V3h3.5z"/></svg></div>
+          <div><h3>Mạng xã hội</h3><p><b>@MamMu.Eco</b><br>TikTok &amp; Instagram: video unbox, timelapse cây mọc, thử thách chạm cây xấu hổ.</p></div>
+        </div>
+      </div>
+      <div class="form-panel reveal">
+        <div id="contactFormWrap">
+          <h2>Gửi yêu cầu</h2>
+          <p class="sub">Chọn loại yêu cầu phù hợp để chúng mình phản hồi chính xác nhất.</p>
+          <form id="contactForm">
+            <div class="field">
+              <label for="cType">Loại yêu cầu</label>
+              <select id="cType" required>
+                <option value="b2c">Đặt hàng lẻ (B2C)</option>
+                <option value="wholesale">Đặt hàng sỉ quà tặng xanh (từ 50 quả)</option>
+                <option value="consignment">Ký gửi bán hàng tại cửa hàng</option>
+                <option value="partner">Đối tác Xanh — cung cấp bã cà phê / giấy vụn</option>
+                <option value="other">Khác</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="cName">Tên / Tổ chức</label>
+                <input id="cName" type="text" placeholder="Tên bạn hoặc tên doanh nghiệp" required>
+              </div>
+              <div class="field">
+                <label for="cContact">Zalo / Email</label>
+                <input id="cContact" type="text" placeholder="Số Zalo hoặc email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cQty">Số lượng dự kiến (nếu có)</label>
+              <input id="cQty" type="text" placeholder="Ví dụ: 100 quả cho sự kiện tháng 12">
+            </div>
+            <div class="field">
+              <label for="cMsg">Nội dung</label>
+              <textarea id="cMsg" placeholder="Kể chúng mình nghe kế hoạch của bạn..." required></textarea>
+            </div>
+            <button class="submit-btn" type="submit" id="cSubmit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Gửi cho Mầm Mù
+            </button>
+            <p id="cError" style="display:none;margin-top:12px;font-size:.85rem;font-weight:600;color:#D95D78;background:#FFF0F4;border-radius:12px;padding:10px 14px;"></p>
+          </form>
+        </div>
+        <div class="ok-box" id="contactOk">
+          <div class="ok-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9B6C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h2>Tin nhắn đã được gieo xuống!</h2>
+          <p style="color:var(--ink-soft);font-size:.92rem;max-width:340px;margin:8px auto 20px;">Đội Mầm Mù sẽ phản hồi trong 24 giờ. Trong lúc chờ, ghé Khu Vườn chung xem các ước nguyện đang nảy mầm nhé.</p>
+          <a class="btn btn-primary" href="tram-tham-tu.html">Đến Khu Vườn chung</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="sec-tag">Hợp tác</span>
+      <h2 class="sec-title">4 kiểu đối tác của Mầm Mù</h2>
+    </div>
+    <div class="partners">
+      <div class="pcard reveal">
+        <div class="pico" style="background:var(--mint);"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2 12h11l2-8H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></div>
+        <h3>Doanh nghiệp &amp; sự kiện</h3>
+        <p>Quà tặng ESG xanh in logo thương hiệu cho hội nghị, ngày hội tuyển dụng, tri ân khách hàng — ngân sách dưới 30.000đ/phần.</p>
+      </div>
+      <div class="pcard reveal">
+        <div class="pico" style="background:var(--sun);"><svg viewBox="0 0 24 24" fill="none" stroke="#A8842A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <h3>Trường học &amp; CLB</h3>
+        <p>Quà sự kiện Đoàn trường, kit học cụ sinh học "Nhật ký mầm bí ẩn", gian hàng hội chợ và điểm bán chéo liên trường.</p>
+      </div>
+      <div class="pcard reveal">
+        <div class="pico" style="background:var(--peach);"><svg viewBox="0 0 24 24" fill="none" stroke="#C4702E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 010 8h-1M3 8h14v7a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg></div>
+        <h3>Quán cà phê Đối tác Xanh</h3>
+        <p>Cung cấp bã cà phê — đổi lại được gắn tên "Đối tác Xanh" trên toàn bộ truyền thông và bao bì của dự án.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="sec-tag">Hỏi đáp</span>
+      <h2 class="sec-title">Những câu hỏi thường gặp</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Vỏ trứng tưới nước hàng ngày có bị mủn nát trên bàn học không?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Mặt trong của đáy trứng được quét một lớp mỏng sáp ong tự nhiên giúp chống thấm nước trong 10–14 ngày đầu. Ngoài ra, lượng nước tưới cho viên nén xơ dừa chỉ là phun sương giữ ẩm chứ không ngâm sũng nước, nên vỏ trứng hoàn toàn giữ nguyên form trên bàn học cho đến khi cây cứng cáp.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Lỡ chăm không khéo, hạt không mọc thì xử lý thế nào?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Chúng mình áp dụng hai lớp bảo vệ: Thứ nhất, trong mỗi viên nang luôn có 2–3 hạt giống thay vì 1 hạt để đảm bảo xác suất nảy mầm đạt trên 95%. Thứ hai, chính sách "Bảo hành Mầm Xanh 1 đổi 1" — nếu sau 10 ngày không nảy mầm, bạn chỉ cần chụp ảnh gửi qua mục Cấp Cứu Mầm Xanh trong Trạm Thám Tử, chúng mình sẽ gửi tặng lại một viên nang hạt giống mới hoàn toàn miễn phí.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Làm sao biết mình trúng cây gì khi hạt bị giấu bí mật?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Đó chính là điều thú vị nhất! Sau 5–7 ngày, khi cây nhú những chiếc lá thật đầu tiên, bạn quét mã QR trên nắp trứng để vào "Trạm Thám Tử Mầm Xanh" — trả lời 3 câu hỏi phá án bằng chạm (xúc giác), ngửi (khứu giác) và nhìn (thị giác) để hệ thống giải mã danh tính đại sứ, độ hiếm và nhận thẻ bài nhân vật kèm thông điệp chữa lành.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Đặt sỉ bao nhiêu quả thì được in logo riêng?
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1F6B4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Từ 50 quả trở lên là đơn B2B với giá 28.000đ/quả, đã bao gồm in logo và thông điệp thương hiệu lên tag giấy Kraft. Đơn lớn hơn 200 quả vui lòng gửi yêu cầu qua form phía trên để nhận báo giá và thời gian sản xuất cụ thể.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2>Gieo mầm cùng chúng mình hôm nay</h2>
+    <p>Một tin nhắn của bạn là một khu vườn mới bắt đầu. Mầm Mù luôn sẵn sàng lắng nghe mọi ý tưởng hợp tác xanh.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;">
+      <a class="btn btn-light" href="san-pham.html">Xem bộ sưu tập</a>
+      <a class="btn btn-primary" style="background:var(--gold);color:#153F2C;" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false;">Gửi yêu cầu ngay</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="egg-logo" viewBox="0 0 48 48" fill="none" width="38" height="38">
+            <path d="M24 4C33 4 41 17 41 28C41 37 33.5 44 24 44C14.5 44 7 37 7 28C7 17 15 4 24 4Z" fill="#DDB88C"/>
+            <path d="M24 20c1.5-4 5-5.5 8-5-0.5 3.5-3 6-6.5 6.2L24 20Z" fill="#3E9B6C"/>
+            <path d="M24 21c-1.5-4-5-5.5-8-5 .5 3.5 3 6 6.5 6.2L24 21Z" fill="#2C7A56"/>
+            <rect x="22.6" y="18" width="2.8" height="10" rx="1.4" fill="#1F6B4A"/>
+          </svg>
+          <span>MẦM MÙ<small style="color:#7FCB9E;">Eco Blind Egg</small></span>
+        </a>
+        <p>Dự án khởi nghiệp học sinh — trứng mù Zero-Waste đầu tiên cho Gen Z Việt Nam. Đập hộp bất ngờ, ươm mầm cảm xúc.</p>
+        <div class="socials">
+          <a href="https://www.tiktok.com/@MamMu.Eco" data-mm-social="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#B9D8C4"><path d="M16.5 3c.4 2.1 1.8 3.6 4 3.9v3.2c-1.6 0-3-.5-4-1.3v6.4c0 3.6-2.6 5.8-5.7 5.8-3 0-5.3-2.3-5.3-5.2 0-3 2.4-5.3 5.6-5.2v3.3c-1.4-.2-2.5.8-2.5 2 0 1.1.9 2 2.1 2 1.3 0 2.3-1 2.3-2.5V3h3.5z"/></svg></a>
+          <a href="https://www.instagram.com/MamMu.Eco" data-mm-social="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#B9D8C4" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="#B9D8C4" stroke="none"/></svg></a>
+          <a href="#" data-mm-social="facebook" data-mm-fallback="" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#B9D8C4"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.7-4 4V11H7v3.5h3V21h3.5v-6.5h3l.5-3.5h-3.5V8.7c0-.5.3-.7.5-.7z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Khám phá</h4>
+        <a href="san-pham.html">Bộ sưu tập Season 1</a>
+        <a href="tram-tham-tu.html">Trạm Thám Tử</a>
+        <a href="index.html#cach-choi">Cách chơi</a>
+        <a href="index.html#tai-chinh">Mô hình tài chính</a>
+      </div>
+      <div class="foot-col">
+        <h4>Dự án</h4>
+        <a href="doi-ngu.html">Đội ngũ</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a href="#partners">Hợp tác B2B</a>
+        <a href="index.html#van-de">Câu chuyện</a>
+      </div>
+      <div class="foot-col">
+        <h4>Cam kết</h4>
+        <a href="tram-tham-tu.html">Bảo hành mầm xanh 1 đổi 1</a>
+        <a href="index.html#giai-pham">100% Zero-Waste</a>
+        <a href="index.html#cach-choi">Hạt giống tỷ lệ nảy mầm 90%+</a>
+        <a href="lien-he.html">Đối tác Xanh: quán cà phê địa phương</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mầm Mù — Eco Blind Egg. Dự án khởi nghiệp học sinh.</span>
+      <span>@MamMu.Eco trên TikTok &amp; Instagram</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+<script>
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---------- Form liên hệ → lưu vào database ----------
+const TYPE_LABEL={b2c:'Đặt hàng lẻ (B2C)',wholesale:'Đặt hàng sỉ B2B',consignment:'Ký gửi bán hàng',partner:'Đối tác Xanh',other:'Khác'};
+document.getElementById('contactForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const errBox=document.getElementById('cError');
+  errBox.style.display='none';
+  const btn=document.getElementById('cSubmit');
+  btn.disabled=true;btn.style.opacity=.6;
+  try{
+    const r=await MM.apiPost('/inquiries',{
+      type:document.getElementById('cType').value,
+      name:document.getElementById('cName').value,
+      contact:document.getElementById('cContact').value,
+      quantity:document.getElementById('cQty').value,
+      message:document.getElementById('cMsg').value,
+    });
+    document.getElementById('contactFormWrap').style.display='none';
+    document.getElementById('contactOk').classList.add('show');
+  }catch(err){
+    errBox.textContent=err.message;
+    errBox.style.display='block';
+    btn.disabled=false;btn.style.opacity=1;
+  }
+});
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0';});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+// Cài đặt liên hệ + social từ database
+MM.loadSettings().catch(()=>{});
+// Tài khoản người dùng — cập nhật link đăng nhập + điền sẵn form khi đã đăng nhập
+MM.loadAuth().then(u=>{
+  if(!u) return;
+  document.getElementById('cName').value=u.name;
+  document.getElementById('cContact').value=u.email;
+}).catch(()=>{});
+</script>
+</body>
+</html>
